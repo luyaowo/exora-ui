@@ -153,7 +153,6 @@ export const App: React.FC = () => {
           >
             <img className="docs-brand__mark" src="logo.svg" width="30" height="30" alt="" />
             <span>Exora UI</span>
-            <span className="docs-brand__version">v0.2</span>
           </button>
 
           <nav className="docs-nav" aria-label="主导航">

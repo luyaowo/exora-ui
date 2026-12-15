@@ -2094,7 +2094,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
             <NoticeBar tone="warning" wrap>
               多行换行通告栏：当通知文案较长时，开启 wrap 属性自动折行完整展示所有内容。
             </NoticeBar>
-            <NoticeBar tone="brand">品牌色：Exora UI v0.1 现已支持暗黑模式变量。</NoticeBar>
+            <NoticeBar tone="brand">品牌色：Exora UI 现已完整支持明暗双主题与 5 色校准变量。</NoticeBar>
             <NoticeBar tone="success">成功色：图标包 200 枚矢量图标同步完成。</NoticeBar>
             <NoticeBar tone="danger">错误色：当前网络不稳定，请稍后重试。</NoticeBar>
           </div>

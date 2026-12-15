@@ -24,7 +24,7 @@ if (rootMatch) {
 // 1. Generate W3C DTCG tokens.json
 const dtcg = {
   $schema: 'https://design-tokens.github.io/community-group/format/2025.10/',
-  $description: 'Exora UI v0.2 Design Tokens (Mobile-First, Light/Dark & 5 Calibrated Accents)',
+  $description: 'Exora UI Design Tokens (Mobile-First, Light/Dark & 5 Calibrated Accents)',
   color: {
     primitive: {},
     semantic: {},
@@ -65,7 +65,7 @@ fs.writeFileSync(path.join(outDir, 'tokens.json'), JSON.stringify(dtcg, null, 2)
 // 2. Generate DESIGN.md (Agent-ready Design Constitution)
 const designMd = `# Exora UI Design Constitution (DESIGN.md)
 
-> Version: v0.2 | Target: Mobile-First React 19 + CSS Variables | License: MIT
+> Target: Mobile-First React 19 + CSS Variables | License: MIT
 > Docs: https://luyaowo.github.io/exora-ui/
 
 ## 1. Visual Identity & Surface Philosophy

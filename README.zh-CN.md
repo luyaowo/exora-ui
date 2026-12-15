@@ -18,8 +18,8 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Version-v0.2-3072F6?style=flat-square" alt="Version v0.2" />
   <img src="https://img.shields.io/badge/React%2019-TypeScript%20%C2%B7%20CSS%20Variables-18191A?style=flat-square" alt="React 19 TypeScript CSS Variables" />
+  <img src="https://img.shields.io/badge/Components-35%20Mobile-3072F6?style=flat-square" alt="35 个移动端组件" />
   <img src="https://img.shields.io/badge/Icons-200%20SVGs-1FCCAA?style=flat-square" alt="200 SVG 图标" />
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-626366?style=flat-square" alt="MIT License" />
