@@ -33,8 +33,8 @@ const CJK_RULES: { title: string; examples: { ok: boolean; text: string }[] }[] 
   {
     title: '中文字符与数字之间保持全站统一',
     examples: [
-      { ok: true, text: '2026 年 3 月发布了 3 个核心包与 200 枚图标。' },
-      { ok: true, text: '2026年3月发布了3个核心包与200枚图标。' },
+      { ok: true, text: '2026 年 3 月发布了 3 个核心包与 195 枚图标。' },
+      { ok: true, text: '2026年3月发布了3个核心包与195枚图标。' },
     ],
   },
   {

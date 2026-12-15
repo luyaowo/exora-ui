@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { accentThemes, colorPalettes } from '@exora-ui/tokens';
 import {
-  HeartIcon,
-  Home2Icon,
-  RocketIcon,
-  SearchIcon,
+  CameraIcon,
+  CloudIcon,
+  FolderIcon,
   Star2Icon,
+  WifiIcon,
 } from '@exora-ui/icons';
 import { Button, Slider, Switch } from '@exora-ui/react';
 
@@ -34,11 +34,11 @@ const ACTS = [
 ] as const;
 
 const GRID_ICONS = [
-  { key: 'home', label: 'Home', Comp: Home2Icon },
-  { key: 'search', label: 'Search', Comp: SearchIcon },
-  { key: 'heart', label: 'Heart', Comp: HeartIcon },
+  { key: 'cloud', label: 'Cloud', Comp: CloudIcon },
+  { key: 'folder', label: 'Folder', Comp: FolderIcon },
   { key: 'star', label: 'Star', Comp: Star2Icon },
-  { key: 'rocket', label: 'Rocket', Comp: RocketIcon },
+  { key: 'camera', label: 'Camera', Comp: CameraIcon },
+  { key: 'wifi', label: 'Wi-Fi', Comp: WifiIcon },
 ];
 
 const RADIUS_STOPS = [

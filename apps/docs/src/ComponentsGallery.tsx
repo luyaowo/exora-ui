@@ -8,7 +8,6 @@ import {
   HeartFillIcon,
   HeartIcon,
   Home2Icon,
-  HomeIcon,
   More2Icon,
   MoreIcon,
   QuestionCircleIcon,
@@ -244,7 +243,7 @@ import { AddIcon } from '@exora-ui/icons';
   value={active}
   onChange={setActive}
   items={[
-    { key: 'home', label: '首页', icon: <Home2Icon size={20} />, activeIcon: <HomeIcon size={20} /> },
+    { key: 'home', label: '首页', icon: <Home2Icon size={20} /> },
     { key: 'fav', label: '收藏', icon: <HeartIcon size={20} />, activeIcon: <HeartFillIcon size={20} />, badge: 3 },
   ]}
 />`,
@@ -1524,7 +1523,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
                 value={appTabBar}
                 onChange={setAppTabBar}
                 items={[
-                  { key: 'home', label: '首页', icon: <Home2Icon size={20} />, activeIcon: <HomeIcon size={20} /> },
+                  { key: 'home', label: '首页', icon: <Home2Icon size={20} /> },
                   { key: 'discover', label: '发现', icon: <SearchIcon size={20} />, badge: true },
                   { key: 'fav', label: '收藏', icon: <HeartIcon size={20} />, activeIcon: <HeartFillIcon size={20} /> },
                   { key: 'mine', label: '我的', icon: <UserIcon size={20} />, activeIcon: <UserCircleIcon size={20} /> },
@@ -1538,7 +1537,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
                 value={customTabBar}
                 onChange={setCustomTabBar}
                 items={[
-                  { key: 'home', label: '首页', icon: <Home2Icon size={20} />, activeIcon: <HomeIcon size={20} /> },
+                  { key: 'home', label: '首页', icon: <Home2Icon size={20} /> },
                   { key: 'community', label: '社区', icon: <Star2Icon size={20} />, badge: 8 },
                   { key: 'search', label: '搜索', icon: <SearchIcon size={20} /> },
                   { key: 'vip', label: '会员', icon: <VipIcon size={20} /> },
@@ -2095,7 +2094,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
               多行换行通告栏：当通知文案较长时，开启 wrap 属性自动折行完整展示所有内容。
             </NoticeBar>
             <NoticeBar tone="brand">品牌色：Exora UI 现已完整支持明暗双主题与 5 色校准变量。</NoticeBar>
-            <NoticeBar tone="success">成功色：图标包 200 枚矢量图标同步完成。</NoticeBar>
+            <NoticeBar tone="success">成功色：图标包 195 枚矢量图标同步完成。</NoticeBar>
             <NoticeBar tone="danger">错误色：当前网络不稳定，请稍后重试。</NoticeBar>
           </div>
         );

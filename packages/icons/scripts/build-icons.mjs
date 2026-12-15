@@ -117,6 +117,11 @@ const EXCLUDED_EXACT = new Set([
   'hospital',
   'line-medical-record',
   'line-hospital',
+  'star3',
+  'system-star3',
+  'home',
+  'media-voice',
+  'heart2',
 ]);
 
 const EXCLUDED_CATEGORIES = new Set(['health', 'point']);

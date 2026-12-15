@@ -1,6 +1,6 @@
 # Exora UI
 
-> Exora UI is a mobile-first, open-source React 19 design system built with zero heavy runtime dependencies, pure CSS Variables, 200 optical-grid vector icons, 35 mobile components, 20 celestial empty-state illustrations, and 11 status illustrations.
+> Exora UI is a mobile-first, open-source React 19 design system built with zero heavy runtime dependencies, pure CSS Variables, 195 optical-grid vector icons, 35 mobile components, 20 celestial empty-state illustrations, and 11 status illustrations.
 
 ## Primary Endpoints
 - Live Docs: https://luyaowo.github.io/exora-ui/
@@ -10,7 +10,7 @@
 
 ## Workspace Packages
 - `@exora-ui/tokens`: 60 calibrated color swatches (5 x 9-step functional ramps + neutrals), Light/Dark + 5-accent semantic CSS Variables (`--exo-*`), typography, spacing, and radius tokens.
-- `@exora-ui/icons`: 200 clean `48×48` React SVG icons normalized to `currentColor`.
+- `@exora-ui/icons`: 195 clean `48×48` React SVG icons normalized to `currentColor`.
 - `@exora-ui/react`: 35 mobile-first React components + `@exora-ui/react/styles/exora.css`.
 
 ## Quick Usage
@@ -25,5 +25,5 @@ import { Home2Icon, SearchIcon } from '@exora-ui/icons';
 - Dark mode: `<html data-theme="dark">`
 - Accent theme: `<html data-accent="brand | green | red | orange | ink">`
 
-## Sample Icon Exports (200 total)
+## Sample Icon Exports (195 total)
 AddIcon, MinusIcon, ChevronRightIcon, ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, BackIcon, CheckIcon, LoadingIcon, Loading2Icon, CloseIcon, AddCircleIcon, CircleIcon, AddCircle2Icon, MinusCircle2Icon, MinusCircleIcon, MoreIcon, More2Icon, ChevronBackIcon, NavigationCloseIcon, MenuIcon, MenuCloseIcon, MenuOpenIcon, WifiIcon, BluetoothIcon, BluetoothConnectIcon, QrCodeIcon, ChevronTriangleDown2Icon, ChevronTriangleDownIcon, CloseCircleIcon, CloseCircle2Icon, CheckCircle2Icon, CheckCircleIcon, TimeIcon, Time2Icon, AlertIcon, SettingsIcon, DeleteIcon, Home2Icon, OthersIcon ...
