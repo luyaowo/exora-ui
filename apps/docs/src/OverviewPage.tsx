@@ -213,7 +213,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 </svg>
 
                 <div className="exhibit-icon-hero" key={GRID_ICONS[gridIconIdx].key}>
-                  <ActiveGridIcon size={144} />
+                  <ActiveGridIcon size={188} />
                 </div>
 
                 <span className="exhibit-dim exhibit-dim--top">48 × 48 px · 4px safe inset</span>
@@ -251,7 +251,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                           <span
                             className="exhibit-color-bar"
                             style={{
-                              height: `${Math.round(lVal * 2.2)}px`,
+                              height: `${Math.round(lVal * 2.7)}px`,
                               background: displayHex,
                             }}
                           >
@@ -336,7 +336,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 <circle cx="104" cy="222" r="3" fill="#0F856D" fillOpacity="0.6" />
               </svg>
               <div className="exhibit-cosmic-float" key={cosmicKey}>
-                <img src={`empty-states/${cosmicKey}.svg`} alt={cosmicKey} width={164} height={164} />
+                <img src={`empty-states/${cosmicKey}.svg`} alt={cosmicKey} width={216} height={216} />
               </div>
               <div className="exhibit-cosmic-quote">
                 空状态不必冰冷，20 套星际插画让等待保持轻盈
