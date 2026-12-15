@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { accentThemes, colorPalettes } from '@exora-ui/tokens';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { colorPalettes } from '@exora-ui/tokens';
 import {
   CloudIcon,
   FolderIcon,
@@ -7,7 +7,6 @@ import {
   RocketIcon,
   StarIcon,
 } from '@exora-ui/icons';
-import { Button, Slider, Switch } from '@exora-ui/react';
 
 export type AccentId = 'brand' | 'green' | 'red' | 'orange' | 'ink';
 
@@ -29,8 +28,7 @@ const ACTS = [
   { id: 'grid', no: '01', en: 'Optical Grid', zh: '48×48 光学网格与几何平衡' },
   { id: 'color', no: '02', en: 'Perceptual Color', zh: 'H=220 色环推演与感官明度校准' },
   { id: 'radius', no: '03', en: 'Spatial Rhythm', zh: '8px 空间秩序与 7 级同心圆角' },
-  { id: 'ergonomics', no: '04', en: 'Touch Ergonomics', zh: '48px 移动端触控力学与微动效' },
-  { id: 'cosmic', no: '05', en: 'Cosmic Calm', zh: '轻盈清透与星际空状态叙事' },
+  { id: 'cosmic', no: '04', en: 'Cosmic Calm', zh: '轻盈清透与星际空状态叙事' },
 ] as const;
 
 const GRID_ICONS = [
@@ -50,6 +48,14 @@ const RADIUS_STOPS = [
   { label: '16', value: 16, name: 'XL' },
   { label: '28', value: 28, name: 'Pill' },
 ];
+
+const RAW_BEFORE_HEX: Record<string, string> = {
+  brand: '#3072F6',
+  green: '#1FCCAA',
+  red: '#FF4E3A',
+  orange: '#FF8201',
+  yellow: '#F6B430',
+};
 
 const COSMIC_ITEMS = [
   { key: 'rocket', label: 'Launch' },
@@ -78,6 +84,10 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   })();
 
   const [act, setAct] = useState(initialAct);
+  const [slideDir, setSlideDir] = useState<'down' | 'up'>('down');
+  const wheelLockRef = useRef(0);
+  const touchStartYRef = useRef<number | null>(null);
+  const shellRef = useRef<HTMLDivElement | null>(null);
 
   // Act 1: Optical Grid state
   const [gridIconIdx, setGridIconIdx] = useState(0);
@@ -90,36 +100,88 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   // Act 3: Spatial Radius state
   const [radiusPx, setRadiusPx] = useState(16);
 
-  // Act 4: Touch Ergonomics state
-  const [ergoOn, setErgoOn] = useState(true);
-  const [ergoVal, setErgoVal] = useState(64);
-  const [ergoLoading, setErgoLoading] = useState(false);
-
-  // Act 5: Cosmic Calm state
+  // Act 4: Cosmic Calm state
   const [cosmicKey, setCosmicKey] = useState('rocket');
+
+  const goToAct = useCallback((nextIdx: number, dir?: 'down' | 'up') => {
+    setAct((prev) => {
+      const clamped = ((nextIdx % ACTS.length) + ACTS.length) % ACTS.length;
+      if (clamped === prev) return prev;
+      setSlideDir(dir ?? (clamped > prev ? 'down' : 'up'));
+      return clamped;
+    });
+  }, []);
+
+  const stepAct = useCallback((delta: 1 | -1) => {
+    setSlideDir(delta > 0 ? 'down' : 'up');
+    setAct((prev) => (prev + delta + ACTS.length) % ACTS.length);
+  }, []);
 
   // Keyboard navigation between acts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        setAct((prev) => (prev + 1) % ACTS.length);
+        e.preventDefault();
+        stepAct(1);
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        setAct((prev) => (prev - 1 + ACTS.length) % ACTS.length);
+        e.preventDefault();
+        stepAct(-1);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [stepAct]);
+
+  // Smooth wheel / trackpad vertical slide navigation
+  useEffect(() => {
+    const el = shellRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      if (Math.abs(e.deltaY) < 22) return;
+      e.preventDefault();
+
+      const now = Date.now();
+      if (now - wheelLockRef.current < 620) return;
+      wheelLockRef.current = now;
+
+      if (e.deltaY > 0) {
+        stepAct(1);
+      } else {
+        stepAct(-1);
+      }
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [stepAct]);
 
   const currentAct = ACTS[act];
   const ActiveGridIcon = GRID_ICONS[gridIconIdx].Comp;
   const innerRadius = Math.max(2, radiusPx - 8);
 
   return (
-    <div className="exhibit-shell">
+    <div
+      ref={shellRef}
+      className="exhibit-shell"
+      onTouchStart={(e) => {
+        touchStartYRef.current = e.touches[0]?.clientY ?? null;
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartYRef.current === null) return;
+        const endY = e.changedTouches[0]?.clientY ?? touchStartYRef.current;
+        const diff = touchStartYRef.current - endY;
+        touchStartYRef.current = null;
+        if (Math.abs(diff) > 48) {
+          stepAct(diff > 0 ? 1 : -1);
+        }
+      }}
+    >
       {/* Main Centered Museum Stage */}
       <div className="exhibit-stage-wrap">
         <div className={`exhibit-canvas exhibit-canvas--${currentAct.id}`}>
+          <div key={currentAct.id} className={`exhibit-slide exhibit-slide--${slideDir}`}>
           {/* ACT 01: 48x48 Optical Icon Grid Blueprint */}
           {act === 0 && (
             <div className="exhibit-art exhibit-grid-art">
@@ -166,39 +228,54 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           {/* ACT 02: H=220 Perceptual Color Calibration */}
           {act === 1 && (
             <div className={`exhibit-art exhibit-color-art ${grayscale ? 'is-gray' : ''}`}>
-              <div className="exhibit-color-bars">
-                {colorPalettes.map((pal) => {
-                  const base = pal.steps.find((s) => s.isBase)!;
-                  const lVal = calibrated ? pal.perceptualLAfter : pal.perceptualLBefore;
-                  const activeAccent = pal.id === accent;
-                  return (
-                    <button
-                      key={pal.id}
-                      type="button"
-                      className={`exhibit-color-col ${activeAccent ? 'is-selected' : ''}`}
-                      onClick={() => {
-                        if (pal.id !== 'yellow') onAccentChange(pal.id as AccentId);
-                      }}
-                    >
-                      <span className="exhibit-color-l typo-mono">L{lVal}</span>
-                      <div className="exhibit-color-bar-track">
-                        <span
-                          className="exhibit-color-bar"
-                          style={{
-                            height: `${Math.round(lVal * 2.2)}px`,
-                            background: base.hex,
-                          }}
-                        />
-                      </div>
-                      <span className="exhibit-color-name">{pal.label.split(' ')[1]}</span>
-                      <span className="exhibit-color-hex typo-mono">{base.hex}</span>
-                    </button>
-                  );
-                })}
+              <div className="exhibit-color-stage">
+                <div className="exhibit-color-refline" aria-hidden="true">
+                  <span className="typo-mono">L49</span>
+                </div>
+                <div className="exhibit-color-bars">
+                  {colorPalettes.map((pal) => {
+                    const base = pal.steps.find((s) => s.isBase)!;
+                    const displayHex = calibrated ? base.hex : (RAW_BEFORE_HEX[pal.id] ?? base.hex);
+                    const lVal = calibrated ? pal.perceptualLAfter : pal.perceptualLBefore;
+                    const ratio = hexContrastRatio(displayHex, '#FFFFFF');
+                    const passAA = ratio >= 4.5;
+                    const activeAccent = pal.id === accent;
+                    return (
+                      <button
+                        key={pal.id}
+                        type="button"
+                        className={`exhibit-color-col ${activeAccent ? 'is-selected' : ''}`}
+                        onClick={() => {
+                          if (pal.id !== 'yellow') onAccentChange(pal.id as AccentId);
+                        }}
+                      >
+                        <span className="exhibit-color-l typo-mono">L{lVal}</span>
+                        <div className="exhibit-color-bar-track">
+                          <span
+                            className="exhibit-color-bar"
+                            style={{
+                              height: `${Math.round(lVal * 2.2)}px`,
+                              background: displayHex,
+                            }}
+                          >
+                            <span className="exhibit-color-bar-aa">Aa</span>
+                            <span className={`exhibit-color-bar-ratio typo-mono ${passAA ? 'is-pass' : ''}`}>
+                              {ratio.toFixed(1)}
+                            </span>
+                          </span>
+                        </div>
+                        <span className="exhibit-color-name">{pal.label.split(' ')[1]}</span>
+                        <span className="exhibit-color-hex typo-mono">{displayHex}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
               <div className="exhibit-color-baseline" aria-hidden="true">
                 <span className="typo-mono">
-                  {calibrated ? 'Perceptual Equilibrium · L49–L70' : 'Raw Hue Derivation · Unbalanced L48–L71'}
+                  {calibrated
+                    ? 'Calibrated · 交互四色齐平 L49–L50 · 白字对比 4.2–4.6:1'
+                    : 'Before · 原始推导明度失衡 L49–L71 · 绿 (2.1) / 橙 (2.5) 偏浅'}
                 </span>
               </div>
             </div>
@@ -233,50 +310,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             </div>
           )}
 
-          {/* ACT 04: 48px Mobile Touch Ergonomics */}
+          {/* ACT 04: Cosmic Calm Orbital Exhibit */}
           {act === 3 && (
-            <div className="exhibit-art exhibit-ergo-art">
-              <div className="exhibit-ergo-card">
-                <div className="exhibit-ergo-measure">
-                  <span className="exhibit-callout typo-mono">48px touch target</span>
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    pill
-                    block
-                    loading={ergoLoading}
-                    onClick={() => {
-                      setErgoLoading(true);
-                      window.setTimeout(() => setErgoLoading(false), 900);
-                    }}
-                  >
-                    {ergoLoading ? 'Calibrating…' : '轻触体验 48px 按压阻尼'}
-                  </Button>
-                </div>
-
-                <div className="exhibit-ergo-row">
-                  <div>
-                    <div className="exhibit-ergo-title">弹簧阻尼开关</div>
-                    <div className="typo-mono" style={{ fontSize: 11 }}>
-                      cubic-bezier(0.34, 1.56, 0.64, 1)
-                    </div>
-                  </div>
-                  <Switch checked={ergoOn} onChange={setErgoOn} aria-label="弹簧阻尼开关" />
-                </div>
-
-                <div className="exhibit-ergo-slider">
-                  <div className="exhibit-ergo-row" style={{ marginBottom: 8 }}>
-                    <span className="exhibit-ergo-title">连续进度反馈</span>
-                    <span className="typo-mono">{ergoVal}%</span>
-                  </div>
-                  <Slider value={ergoVal} onChange={setErgoVal} />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* ACT 05: Cosmic Calm Orbital Exhibit */}
-          {act === 4 && (
             <div className="exhibit-art exhibit-cosmic-art">
               <svg className="exhibit-orbits" viewBox="0 0 640 360" fill="none" aria-hidden="true">
                 <ellipse
@@ -311,6 +346,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               </div>
             </div>
           )}
+          </div>
         </div>
 
         {/* Single Minimal Interactive Control Strip Beneath the Canvas */}
@@ -404,27 +440,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           {act === 3 && (
             <>
               <div className="exhibit-pills">
-                {accentThemes.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={`exhibit-pill ${accent === t.id ? 'is-active' : ''}`}
-                    onClick={() => onAccentChange(t.id)}
-                  >
-                    <i className="bento-accent-dot" style={{ background: t.hex, display: 'inline-block', marginRight: 6 }} />
-                    {t.shortLabel}
-                  </button>
-                ))}
-              </div>
-              <button type="button" className="exhibit-enter-link" onClick={() => onNavigate('components')}>
-                进入 35 个组件 →
-              </button>
-            </>
-          )}
-
-          {act === 4 && (
-            <>
-              <div className="exhibit-pills">
                 {COSMIC_ITEMS.map((item) => (
                   <button
                     key={item.key}
@@ -443,7 +458,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           )}
         </div>
 
-        {/* Bottom Quiet Editorial Act Bar (01 / 05 + Philosophy Caption) */}
+        {/* Bottom Quiet Editorial Act Bar (01 / 04 + Philosophy Caption) */}
         <div className="exhibit-footer">
           <div className="exhibit-counter">
             <span className="exhibit-counter__num typo-mono">
@@ -458,17 +473,17 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               type="button"
               className="exhibit-step-btn"
               aria-label="上一幕"
-              onClick={() => setAct((prev) => (prev - 1 + ACTS.length) % ACTS.length)}
+              onClick={() => stepAct(-1)}
             >
-              ←
+              ↑
             </button>
             <button
               type="button"
               className="exhibit-step-btn"
               aria-label="下一幕"
-              onClick={() => setAct((prev) => (prev + 1) % ACTS.length)}
+              onClick={() => stepAct(1)}
             >
-              →
+              ↓
             </button>
           </div>
         </div>
@@ -483,7 +498,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             aria-label={`${item.no} ${item.zh}`}
             title={`${item.no} · ${item.zh}`}
             className={`exhibit-rail__dot ${act === idx ? 'is-active' : ''}`}
-            onClick={() => setAct(idx)}
+            onClick={() => goToAct(idx)}
           />
         ))}
       </nav>

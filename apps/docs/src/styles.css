@@ -2376,6 +2376,35 @@ body {
   filter: grayscale(1);
 }
 
+.exhibit-color-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  padding: 0 12px;
+}
+
+/* Horizontal L49 reference line aligned to 49 * 2.2 = 108px above bar baseline */
+.exhibit-color-refline {
+  position: absolute;
+  left: -18px;
+  right: -10px;
+  bottom: 162px; /* 54px below bar track (name + hex + padding) + 108px (L49 bar height) */
+  border-top: 1px dashed var(--exo-color-primary);
+  opacity: 0.45;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.exhibit-color-refline span {
+  position: absolute;
+  left: -30px;
+  top: -8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--exo-color-primary);
+}
+
 .exhibit-color-bars {
   display: flex;
   align-items: flex-end;
@@ -2416,10 +2445,32 @@ body {
 }
 
 .exhibit-color-bar {
-  width: 52px;
+  width: 56px;
   border-radius: 12px 12px 6px 6px;
-  display: block;
-  transition: height 360ms var(--exo-ease-out);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding-bottom: 10px;
+  color: #ffffff;
+  transition: height 360ms var(--exo-ease-out), background-color 360ms var(--exo-ease-out);
+}
+
+.exhibit-color-bar-aa {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.exhibit-color-bar-ratio {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.exhibit-color-bar-ratio.is-pass {
+  color: rgba(255, 255, 255, 0.96);
 }
 
 .exhibit-color-name {
@@ -2492,43 +2543,51 @@ body {
   color: var(--exo-text-secondary);
 }
 
-/* Act 04: Touch Ergonomics */
-.exhibit-ergo-card {
-  width: 360px;
-  max-width: 100%;
-  padding: 26px;
-  border-radius: 18px;
-  background: var(--exo-surface-card);
-  border: 1px solid var(--exo-border-subtle);
-  box-shadow: var(--exo-shadow-md);
+.exhibit-slide {
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-}
-
-.exhibit-ergo-measure {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.exhibit-callout {
-  font-size: 11px;
-  color: var(--exo-color-primary);
-  letter-spacing: 0.04em;
-}
-
-.exhibit-ergo-row {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  will-change: transform, opacity;
 }
 
-.exhibit-ergo-title {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--exo-text-primary);
+.exhibit-slide--down {
+  animation: exo-slide-in-down 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exhibit-slide--up {
+  animation: exo-slide-in-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes exo-slide-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(38px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes exo-slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(-38px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibit-slide--down,
+  .exhibit-slide--up {
+    animation: none;
+  }
 }
 
 /* Act 05: Cosmic Calm */

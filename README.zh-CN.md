@@ -35,7 +35,7 @@
 | 亮色模式（纯白纸面 + `#3072F6`） | 暗黑模式（`#111214` 暗夜基底） |
 | :--: | :--: |
 | ![首页亮色](./docs/assets/preview-overview-light.png) | ![首页暗色](./docs/assets/preview-overview-dark.png) |
-| _5 幕交互式设计哲学展台：48×48 光学网格蓝图_ | _第 5 幕：暗夜星轨与轻盈空状态叙事_ |
+| _4 幕交互式设计哲学展台：48×48 光学网格蓝图_ | _第 4 幕：暗夜星轨与轻盈空状态叙事_ |
 | ![组件台亮色](./docs/assets/preview-components-light.png) | ![组件台暗色](./docs/assets/preview-components-dark.png) |
 | _35 个移动端组件 + 375px 实时手机模拟器_ | _模拟器内全组件同步暗黑预览_ |
 | ![色彩令牌链路](./docs/assets/preview-color-light.png) | ![图标检索页](./docs/assets/preview-icons-light.png) |
