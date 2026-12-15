@@ -2271,14 +2271,36 @@ body {
   box-shadow: 0 0 0 2px var(--exo-surface-card), 0 0 0 3.5px var(--exo-text-primary);
 }
 
-/* 5-Act Interactive Museum Exhibition Homepage */
+/* Interactive Museum Exhibition Homepage: locked full-viewport stage */
+.docs-shell--overview {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.docs-shell--overview .docs-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.docs-shell--overview .docs-footer {
+  display: none;
+}
+
 .exhibit-shell {
   position: relative;
-  min-height: calc(100vh - 168px);
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 12px 0 8px;
+  padding: 16px 0;
 }
 
 .exhibit-stage-wrap {
@@ -2292,7 +2314,7 @@ body {
 
 .exhibit-canvas {
   position: relative;
-  height: 456px;
+  height: clamp(320px, calc(100dvh - 300px), 456px);
   border-radius: 20px;
   background: #fafbfd;
   border: 1px solid #eceff5;
@@ -2994,7 +3016,7 @@ body {
     display: none;
   }
   .exhibit-canvas {
-    height: 390px;
+    height: clamp(300px, calc(100dvh - 360px), 390px);
   }
   .exhibit-radius-outer {
     width: 300px;

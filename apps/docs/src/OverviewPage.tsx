@@ -132,15 +132,12 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [stepAct]);
 
-  // Smooth wheel / trackpad vertical slide navigation
+  // Smooth wheel / trackpad vertical slide navigation (whole viewport, page itself never scrolls)
   useEffect(() => {
-    const el = shellRef.current;
-    if (!el) return;
-
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-      if (Math.abs(e.deltaY) < 22) return;
       e.preventDefault();
+      if (Math.abs(e.deltaY) < 22) return;
 
       const now = Date.now();
       if (now - wheelLockRef.current < 620) return;
@@ -153,8 +150,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       }
     };
 
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
   }, [stepAct]);
 
   const currentAct = ACTS[act];

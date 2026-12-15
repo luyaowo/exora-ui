@@ -147,7 +147,15 @@ export const App: React.FC = () => {
     accentThemes.find((t) => t.id === accent)?.hex ?? '#3072F6';
 
   return (
-    <div className={section === 'components' ? 'docs-shell docs-shell--components' : 'docs-shell'}>
+    <div
+      className={
+        section === 'components'
+          ? 'docs-shell docs-shell--components'
+          : section === 'overview'
+            ? 'docs-shell docs-shell--overview'
+            : 'docs-shell'
+      }
+    >
       <header className="docs-header">
         <div className="docs-header__inner">
           <button
