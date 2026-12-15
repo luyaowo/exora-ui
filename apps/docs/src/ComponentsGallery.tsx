@@ -736,6 +736,7 @@ import { AddIcon } from '@exora-ui/icons';
 
 export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string) => void }> = ({ onCopy }) => {
   const [active, setActive] = useState<CompId>('button');
+  const [stageTab, setStageTab] = useState<'preview' | 'code'>('preview');
 
   // Interactive states inside the mobile simulator
   const [loadingBtn, setLoadingBtn] = useState(false);
@@ -2287,47 +2288,27 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
   };
 
   return (
-    <>
-      <section className="comp-hero" aria-labelledby="components-title">
-        <div className="comp-hero__content">
-          <h1 id="components-title">Exora UI</h1>
-          <p>轻盈清透的 React 移动端组件库</p>
-          <button
-            className="comp-hero__link"
-            type="button"
-            aria-controls="component-preview"
-            onClick={() => {
-              setActive('empty');
-              setEmptyVariant('rocket');
-            }}
-          >
-            体验 20 套星际缺省插画
-            <ChevronRightIcon size={15} aria-hidden="true" />
-          </button>
-        </div>
-        <img className="comp-hero__art" src="empty-states/rocket.svg" width="156" height="156" alt="" />
-      </section>
+    <div className="comp-workbench">
+      <nav className="comp-sidebar" aria-label="组件分类目录">
+        {GROUPS.map((g) => (
+          <div key={g.key} className="comp-sidebar__group">
+            <div className="comp-sidebar__title">{g.key}</div>
+            {g.items.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={`comp-sidebar__item ${active === id ? 'is-active' : ''}`}
+                aria-current={active === id ? 'true' : undefined}
+                onClick={() => setActive(id)}
+              >
+                {DOCS[id].title}
+              </button>
+            ))}
+          </div>
+        ))}
+      </nav>
 
-      <div className="comp-workbench">
-        <nav className="comp-sidebar" aria-label="组件分类目录">
-          {GROUPS.map((g) => (
-            <div key={g.key} className="comp-sidebar__group">
-              <div className="comp-sidebar__title">{g.key}</div>
-              {g.items.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  className={`comp-sidebar__item ${active === id ? 'is-active' : ''}`}
-                  aria-current={active === id ? 'true' : undefined}
-                  onClick={() => setActive(id)}
-                >
-                  {DOCS[id].title}
-                </button>
-              ))}
-            </div>
-          ))}
-        </nav>
-
+      <div className="comp-main">
         <label className="comp-picker">
           <span>组件</span>
           <select value={active} onChange={(event) => setActive(event.currentTarget.value as CompId)}>
@@ -2341,14 +2322,46 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
           </select>
         </label>
 
-        <div className="comp-intro">
+        <header className="comp-intro">
           <div className="comp-meta-tag">{doc.group} · {doc.subtitle}</div>
-          <h2 className="comp-title">{doc.title}</h2>
-        </div>
+          <h1 className="comp-title">{doc.title}</h1>
+          <p className="comp-desc">{doc.desc}</p>
+        </header>
 
-        <aside id="component-preview" className="comp-preview" aria-labelledby="component-preview-title">
-          <h3 className="comp-preview__title" id="component-preview-title">实时预览</h3>
-          <div className="phone-frame">
+        <section id="component-preview" className="comp-stage" aria-label="组件交互预览与代码">
+          <div className="comp-stage__bar">
+            <div className="comp-stage__tabs" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={stageTab === 'preview'}
+                className={`comp-stage__tab ${stageTab === 'preview' ? 'is-active' : ''}`}
+                onClick={() => setStageTab('preview')}
+              >
+                实时预览
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={stageTab === 'code'}
+                className={`comp-stage__tab ${stageTab === 'code' ? 'is-active' : ''}`}
+                onClick={() => setStageTab('code')}
+              >
+                示例代码
+              </button>
+            </div>
+            <button
+              type="button"
+              className="comp-copy-btn"
+              onClick={() => onCopy(doc.code, `${doc.title} 代码`)}
+            >
+              复制代码
+            </button>
+          </div>
+
+          {stageTab === 'preview' ? (
+            <div className="comp-stage__body comp-stage__body--preview">
+              <div className="phone-frame">
             <div className="phone-status">
               <span>9:41</span>
               <span className="phone-status__icons" aria-hidden="true">
@@ -2537,11 +2550,16 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
               onConfirm={setDateVal}
               onClose={() => setDateOpen(false)}
             />
-          </div>
-        </aside>
+              </div>
+            </div>
+          ) : (
+            <div className="comp-stage__body comp-stage__body--code">
+              <pre className="code-block">{doc.code}</pre>
+            </div>
+          )}
+        </section>
 
         <div className="comp-content">
-          <p className="comp-desc">{doc.desc}</p>
           {active === 'result' && (
             <div className="comp-illustrations">
               <div className="comp-block-head">
@@ -2588,18 +2606,6 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
             </div>
           )}
 
-          <div className="comp-block-head">
-            <span>示例代码</span>
-            <button
-              type="button"
-              className="comp-copy-btn"
-              onClick={() => onCopy(doc.code, `${doc.title} 代码`)}
-            >
-              复制代码
-            </button>
-          </div>
-          <pre className="code-block">{doc.code}</pre>
-
           <div className="comp-block-head comp-block-head--spaced">
             <span>API / Props</span>
           </div>
@@ -2621,6 +2627,6 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
