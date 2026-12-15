@@ -1,21 +1,23 @@
 import React, { useMemo, useState, useEffect } from 'react';
+import { colorPalettes } from '@exora-ui/tokens';
 import {
   iconMeta,
   iconMap,
 } from '@exora-ui/icons';
 import {
-  Badge,
   Chip,
   Tabs,
   SearchBar,
 } from '@exora-ui/react';
+import { OverviewPage, type AccentId } from './OverviewPage';
 import { IconGuidelines } from './IconGuidelines';
 import { TypographyGuidelines } from './TypographyGuidelines';
 import { LayoutGuidelines } from './LayoutGuidelines';
 import { ColorGuidelines } from './ColorGuidelines';
+import { ForAiPage } from './ForAiPage';
 import { ComponentsGallery } from './ComponentsGallery';
 
-type SectionKey = 'components' | 'icons' | 'color' | 'foundations';
+type SectionKey = 'overview' | 'components' | 'icons' | 'color' | 'foundations' | 'ai';
 
 const GITHUB_URL = 'https://github.com/luyaowo/exora-ui';
 
@@ -59,12 +61,17 @@ const GitHubSvg = () => (
 
 export const App: React.FC = () => {
   const initialHash = typeof window !== 'undefined' ? window.location.hash.replace('#', '').split('/') : [];
+  const initialParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const [section, setSection] = useState<SectionKey>(
-    (['components', 'icons', 'color', 'foundations'] as const).includes(initialHash[0] as SectionKey)
+    (['overview', 'components', 'icons', 'color', 'foundations', 'ai'] as const).includes(initialHash[0] as SectionKey)
       ? (initialHash[0] as SectionKey)
-      : 'components'
+      : 'overview'
   );
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>(
+    initialParams?.get('theme') === 'dark' ? 'dark' : 'light'
+  );
+  const [accent, setAccent] = useState<AccentId>('brand');
+  const [accentOpen, setAccentOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const [iconSubTab, setIconSubTab] = useState<'explorer' | 'guidelines'>(
@@ -92,6 +99,10 @@ export const App: React.FC = () => {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-accent', accent);
+  }, [accent]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -128,37 +139,83 @@ export const App: React.FC = () => {
     });
   }, [iconQuery, iconCat]);
 
+  const activeAccentHex =
+    colorPalettes.find((p) => p.id === accent)?.steps.find((s) => s.isBase)?.hex ?? '#3072F6';
+
   return (
-    <div className="docs-shell">
+    <div className={section === 'components' ? 'docs-shell docs-shell--components' : 'docs-shell'}>
       <header className="docs-header">
         <div className="docs-header__inner">
-          <div className="docs-brand">
+          <button
+            type="button"
+            className="docs-brand docs-brand--btn"
+            onClick={() => setSection('overview')}
+          >
             <img className="docs-brand__mark" src="logo.svg" width="30" height="30" alt="" />
             <span>Exora UI</span>
-            <Badge tone="brand">v0.1</Badge>
-          </div>
+            <span className="docs-brand__version">v0.2</span>
+          </button>
 
           <nav className="docs-nav" aria-label="主导航">
             {(
               [
+                ['overview', 'Overview'],
                 ['components', 'Components'],
-                ['icons', `Icons (${iconMeta.length})`],
+                ['icons', 'Icons'],
                 ['color', 'Color'],
                 ['foundations', 'Foundations'],
+                ['ai', 'For AI'],
               ] as const
             ).map(([key, label]) => (
               <button
                 key={key}
                 type="button"
                 className={`docs-nav__btn ${section === key ? 'docs-nav__btn--active' : ''}`}
+                aria-current={section === key ? 'page' : undefined}
                 onClick={() => setSection(key)}
               >
                 {label}
+                {key === 'icons' && <span className="docs-nav__count"> ({iconMeta.length})</span>}
               </button>
             ))}
           </nav>
 
           <div className="docs-header__actions">
+            <div className="docs-accent-wrap">
+              <button
+                type="button"
+                className="docs-icon-btn"
+                aria-label="切换品牌主题色"
+                title="切换 5 套校准主色"
+                onClick={() => setAccentOpen((v) => !v)}
+              >
+                <span className="docs-accent-indicator" style={{ background: activeAccentHex }} />
+              </button>
+              {accentOpen && (
+                <div className="docs-accent-popover" role="menu">
+                  {colorPalettes.map((pal) => {
+                    const hex = pal.steps.find((s) => s.isBase)!.hex;
+                    const selected = pal.id === accent;
+                    return (
+                      <button
+                        key={pal.id}
+                        type="button"
+                        className={`docs-accent-swatch ${selected ? 'is-selected' : ''}`}
+                        style={{ background: hex }}
+                        title={pal.label}
+                        aria-label={pal.label}
+                        onClick={() => {
+                          setAccent(pal.id as AccentId);
+                          setAccentOpen(false);
+                          showToast(`已切换主题色：${pal.label}`);
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
               className="docs-icon-btn"
@@ -183,18 +240,16 @@ export const App: React.FC = () => {
       </header>
 
       <main className="docs-main">
-        {section === 'components' && (
-          <>
-            <div className="docs-hero">
-              <div className="docs-hero__eyebrow">MOBILE DESIGN SYSTEM · 35 COMPONENTS · REACT + CSS TOKENS</div>
-              <h1>Mobile-First Components</h1>
-              <p>
-                按基础、导航、输入、展示、反馈与空状态 6 大分类组织的移动端 React 组件库，右侧提供 375px 实时交互模拟器与明暗双主题预览。
-              </p>
-            </div>
-            <ComponentsGallery onCopy={copyText} />
-          </>
+        {section === 'overview' && (
+          <OverviewPage
+            accent={accent}
+            onAccentChange={setAccent}
+            onNavigate={(target) => setSection(target)}
+            onCopy={copyText}
+          />
         )}
+
+        {section === 'components' && <ComponentsGallery onCopy={copyText} />}
 
         {section === 'icons' && (
           <>
@@ -310,10 +365,10 @@ export const App: React.FC = () => {
               <div className="docs-hero__eyebrow">FOUNDATIONS · 60 TOKENS · LIGHT & DARK</div>
               <h1>Color System</h1>
               <p>
-                基于主色 <code>#3072F6 (H=220)</code> 的色环关系推导、感官明度校准、9 阶功能色板与明暗语义映射。点击任意色块复制 Hex。
+                基于主色 <code>#3072F6 (H=220)</code> 的令牌链路、色环关系推导、感官明度校准与 9 阶功能色板。点击任意色块复制 Hex。
               </p>
             </div>
-            <ColorGuidelines onCopy={copyText} />
+            <ColorGuidelines accent={accent} onAccentChange={setAccent} onCopy={copyText} />
           </>
         )}
 
@@ -345,6 +400,19 @@ export const App: React.FC = () => {
             ) : (
               <LayoutGuidelines />
             )}
+          </>
+        )}
+
+        {section === 'ai' && (
+          <>
+            <div className="docs-hero">
+              <div className="docs-hero__eyebrow">AI-NATIVE DESIGN SYSTEM · STATIC ENDPOINTS</div>
+              <h1>For AI Agents</h1>
+              <p>
+                纯静态、零漂移的机器可读规范端点（<code>llms.txt</code>、<code>tokens.json</code>、<code>DESIGN.md</code>），让 AI 编程工具直接按 Exora UI 规范生成移动端界面。
+              </p>
+            </div>
+            <ForAiPage onCopy={copyText} />
           </>
         )}
       </main>

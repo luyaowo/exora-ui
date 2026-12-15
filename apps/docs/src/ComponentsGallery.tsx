@@ -4,6 +4,7 @@ import {
   AlertIcon,
   CheckIcon,
   ChevronLeftIcon,
+  ChevronRightIcon,
   HeartFillIcon,
   HeartIcon,
   Home2Icon,
@@ -152,7 +153,12 @@ const DOCS: Record<CompId, CompDoc> = {
     code: `import { Button } from '@exora-ui/react';
 import { AddIcon } from '@exora-ui/icons';
 
-<Button variant="primary" size="lg" block icon={<AddIcon size={18} />}>
+<Button
+  variant="primary"
+  size="lg"
+  block
+  icon={<AddIcon size={18} />}
+>
   确认提交
 </Button>`,
     props: [
@@ -601,7 +607,7 @@ import { AddIcon } from '@exora-ui/icons';
     group: '信息反馈',
     title: 'Dialog 弹窗',
     subtitle: 'Modal Confirmation',
-    desc: '强阻断确认对话框，支持单按钮通知、双按钮确认与危险操作高亮。点击右侧手机内按钮实时体验。',
+    desc: '强阻断确认对话框，支持单按钮通知、双按钮确认与危险操作高亮。可在实时预览中体验。',
     code: `<Dialog
   open={open}
   title="确认删除草稿？"
@@ -716,7 +722,7 @@ import { AddIcon } from '@exora-ui/icons';
     group: '空状态',
     title: 'Empty 缺省页',
     subtitle: '20 Vector Illustrations',
-    desc: '从 Sketch 200×200 原稿无损导出 20 套通用矢量缺省插画，支持点击切换并在右侧手机内实时预览。',
+    desc: '从 Sketch 200×200 原稿无损导出 20 套矢量缺省插画。点击任一插画可切换实时预览。',
     code: `<Empty
   variant="search"
   action={<Button size="sm" pill>重置筛选</Button>}
@@ -2282,303 +2288,340 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
   };
 
   return (
-    <div className="comp-workbench">
-      {/* Left 6-category component sidebar */}
-      <nav className="comp-sidebar" aria-label="组件分类目录">
-        {GROUPS.map((g) => (
-          <div key={g.key} className="comp-sidebar__group">
-            <div className="comp-sidebar__title">
-              <span>{g.key}</span>
-              <span className="comp-sidebar__count">{g.items.length}</span>
-            </div>
-            {g.items.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className={`comp-sidebar__item ${active === id ? 'is-active' : ''}`}
-                onClick={() => setActive(id)}
-              >
-                {DOCS[id].title}
-              </button>
-            ))}
-          </div>
-        ))}
-      </nav>
-
-      {/* Middle spec, code & props */}
-      <div className="comp-content">
-        <div className="comp-meta-tag">{doc.group} · {doc.subtitle}</div>
-        <h2 className="comp-title">{doc.title}</h2>
-        <p className="comp-desc">{doc.desc}</p>
-
-        <div className="comp-block-head">
-          <span>示例代码</span>
+    <>
+      <section className="comp-hero" aria-labelledby="components-title">
+        <div className="comp-hero__content">
+          <h1 id="components-title">Exora UI</h1>
+          <p>轻盈清透的 React 移动端组件库</p>
           <button
+            className="comp-hero__link"
             type="button"
-            className="comp-copy-btn"
-            onClick={() => onCopy(doc.code, `${doc.title} 代码`)}
+            aria-controls="component-preview"
+            onClick={() => {
+              setActive('empty');
+              setEmptyVariant('rocket');
+            }}
           >
-            复制代码
+            体验 20 套星际缺省插画
+            <ChevronRightIcon size={15} aria-hidden="true" />
           </button>
         </div>
-        <pre className="code-block">{doc.code}</pre>
+        <img className="comp-hero__art" src="empty-states/rocket.svg" width="156" height="156" alt="" />
+      </section>
 
-        <div className="comp-block-head" style={{ marginTop: 28 }}>
-          <span>API / Props</span>
-        </div>
-        <div className="comp-props-table">
-          <div className="comp-props-row is-head">
-            <span>属性</span>
-            <span>说明</span>
-            <span>类型</span>
-            <span>默认</span>
-          </div>
-          {doc.props.map((p) => (
-            <div key={p.name} className="comp-props-row">
-              <span className="typo-mono" style={{ color: 'var(--exo-color-primary)', fontWeight: 500 }}>{p.name}</span>
-              <span>{p.desc}</span>
-              <span className="typo-mono">{p.type}</span>
-              <span className="typo-mono">{p.def ?? '-'}</span>
+      <div className="comp-workbench">
+        <nav className="comp-sidebar" aria-label="组件分类目录">
+          {GROUPS.map((g) => (
+            <div key={g.key} className="comp-sidebar__group">
+              <div className="comp-sidebar__title">{g.key}</div>
+              {g.items.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`comp-sidebar__item ${active === id ? 'is-active' : ''}`}
+                  aria-current={active === id ? 'true' : undefined}
+                  onClick={() => setActive(id)}
+                >
+                  {DOCS[id].title}
+                </button>
+              ))}
             </div>
           ))}
+        </nav>
+
+        <label className="comp-picker">
+          <span>组件</span>
+          <select value={active} onChange={(event) => setActive(event.currentTarget.value as CompId)}>
+            {GROUPS.map((group) => (
+              <optgroup key={group.key} label={group.key}>
+                {group.items.map((id) => (
+                  <option key={id} value={id}>{DOCS[id].title}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+
+        <div className="comp-intro">
+          <div className="comp-meta-tag">{doc.group} · {doc.subtitle}</div>
+          <h2 className="comp-title">{doc.title}</h2>
         </div>
 
-        {active === 'result' && (
-          <div style={{ marginTop: 28 }}>
-            <div className="comp-block-head">
-              <span>内置 11 套状态与结果插画（点击在右侧预览）</span>
+        <aside id="component-preview" className="comp-preview" aria-labelledby="component-preview-title">
+          <h3 className="comp-preview__title" id="component-preview-title">实时预览</h3>
+          <div className="phone-frame">
+            <div className="phone-status">
+              <span>9:41</span>
+              <span className="phone-status__icons" aria-hidden="true">
+                <svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor">
+                  <rect x="0" y="6" width="2.2" height="4" rx="0.6" />
+                  <rect x="3.5" y="4" width="2.2" height="6" rx="0.6" />
+                  <rect x="7" y="2" width="2.2" height="8" rx="0.6" />
+                  <rect x="10.5" y="0" width="2.2" height="10" rx="0.6" />
+                </svg>
+                <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
+                  <rect x="0.6" y="0.6" width="16.8" height="8.8" rx="2.2" stroke="currentColor" strokeWidth="1.2" />
+                  <rect x="2.2" y="2.2" width="12.6" height="5.6" rx="1" fill="currentColor" />
+                  <rect x="18.2" y="3.2" width="1.6" height="3.6" rx="0.6" fill="currentColor" />
+                </svg>
+              </span>
             </div>
-            <div className="empty-gallery">
-              {(Object.keys(RESULT_DEFAULTS) as ResultIllustration[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`empty-gallery__tile ${resultIllus === key ? 'is-active' : ''}`}
-                  onClick={() => setResultIllus(key)}
-                >
-                  <img src={`illustrations/${key}.svg`} alt={RESULT_DEFAULTS[key].title} width={68} height={68} />
-                  <span className="empty-gallery__title">{RESULT_DEFAULTS[key].title}</span>
-                  <span className="typo-mono">{key.replace(/^(result|dialog)-/, '')}</span>
-                </button>
-              ))}
-            </div>
+            {active !== 'navbar' && (
+              <div className="exo-navbar">
+                <ChevronLeftIcon size={20} />
+                <span className="exo-navbar__title">{doc.title.split(' ')[0]}</span>
+                <MoreIcon size={20} />
+              </div>
+            )}
+
+            <div className="phone-body">{renderSimulatorBody()}</div>
+
+            {active !== 'tabbar' && (
+              <div className="exo-tabbar">
+                {[
+                  { id: 'home', label: '首页', Icon: Home2Icon },
+                  { id: 'notify', label: '动态', Icon: AlertIcon },
+                  { id: 'settings', label: '设置', Icon: SettingsIcon },
+                ].map(({ id, label, Icon }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={`exo-tabbar__item ${tabBar === id ? 'exo-tabbar__item--active' : ''}`}
+                    onClick={() => setTabBar(id)}
+                  >
+                    <Icon size={20} />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Contained overlays inside phone viewport */}
+            <Dialog
+              open={dialogOpen}
+              contained
+              illustrationSrc={dialogMode === 'illus' ? 'illustrations/dialog-success.svg' : undefined}
+              title={
+                dialogMode === 'danger'
+                  ? '确认删除？'
+                  : dialogMode === 'input'
+                    ? '重命名组件'
+                    : dialogMode === 'illus'
+                      ? '提交成功'
+                      : '对话框标题'
+              }
+              content={
+                dialogMode === 'danger'
+                  ? '删除后数据将无法恢复，是否继续？'
+                  : dialogMode === 'input'
+                    ? undefined
+                    : '于是大地超越自身，继续生长，仿佛将包容整个天空。'
+              }
+              inputPlaceholder={dialogMode === 'input' ? '请输入新名称' : undefined}
+              inputValue={dialogInput}
+              onInputChange={setDialogInput}
+              buttonLayout={dialogMode === 'illus' ? 'cta' : dialogMode === 'vertical' ? 'vertical' : 'horizontal'}
+              extraActionText={dialogMode === 'vertical' ? '查看更多操作' : undefined}
+              cancelText={dialogMode === 'illus' ? '暂不查看' : '取消'}
+              confirmText={dialogMode === 'danger' ? '删除' : '确定'}
+              danger={dialogMode === 'danger'}
+              onCancel={() => setDialogOpen(false)}
+              onExtraAction={() => {
+                setDialogOpen(false);
+                triggerToast('info', '已进入更多操作');
+              }}
+              onConfirm={() => {
+                setDialogOpen(false);
+                triggerToast('success', dialogMode === 'danger' ? '已删除' : '已确认');
+              }}
+            />
+            <ActionSheet
+              open={sheetOpen}
+              contained
+              title={sheetIconMode ? '快捷入口' : '选择操作'}
+              actions={
+                sheetIconMode
+                  ? [
+                      { key: 'like', label: '喜欢', icon: <HeartIcon size={18} /> },
+                      { key: 'fav', label: '收藏', icon: <Star2Icon size={18} /> },
+                      { key: 'search', label: '搜索内容', icon: <SearchIcon size={18} /> },
+                      { key: 'settings', label: '偏好设置', icon: <SettingsIcon size={18} /> },
+                    ]
+                  : [
+                      { key: 'copy', label: '正常选项', description: '写入剪贴板' },
+                      { key: 'disabled', label: '禁用选项', disabled: true },
+                      { key: 'delete', label: '危险删除', danger: true },
+                    ]
+              }
+              onSelect={(k) => triggerToast('info', `已选择：${k}`)}
+              onClose={() => setSheetOpen(false)}
+            />
+            <ShareSheet
+              open={shareOpen}
+              contained
+              title="分享到"
+              options={[
+                { key: 'home', label: '微信好友', icon: <Home2Icon size={20} color="#14A387" />, bg: '#EBFFFB' },
+                { key: 'star', label: '朋友圈', icon: <Star2Icon size={20} color="#3072F6" />, bg: '#EAF0FE' },
+                { key: 'heart', label: '收藏夹', icon: <HeartIcon size={20} color="#FF4E3A" />, bg: '#FFF1F0' },
+                { key: 'add', label: '复制链接', icon: <AddIcon size={20} color="#FF8201" />, bg: '#FFF2E6' },
+                { key: 'search', label: '生成海报', icon: <SearchIcon size={20} /> },
+                { key: 'settings', label: '更多设置', icon: <SettingsIcon size={20} /> },
+              ]}
+              onSelect={(k) => triggerToast('success', `已分享：${k}`)}
+              onClose={() => setShareOpen(false)}
+            />
+            <Toast open={toastState.open} contained type={toastState.type} layout={toastState.layout} message={toastState.msg} />
+            <Overlay open={overlayOpen} contained opacity={overlayOpacity} onClick={() => setOverlayOpen(false)}>
+              <Card style={{ width: 220, textAlign: 'center' }}>
+                <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 6 }}>Overlay · {overlayOpacity}</div>
+                <div style={{ fontSize: 12, color: 'var(--exo-text-secondary)', marginBottom: 12 }}>点击任意遮罩区域关闭</div>
+                <Button size="sm" onClick={() => setOverlayOpen(false)}>关闭</Button>
+              </Card>
+            </Overlay>
+            <Cascader
+              open={cascaderOpen}
+              contained
+              value={cascaderVal}
+              options={[
+                {
+                  value: 'bj',
+                  label: '北京',
+                  children: [
+                    { value: 'hd', label: '海淀区' },
+                    { value: 'cy', label: '朝阳区' },
+                    { value: 'xc', label: '西城区' },
+                  ],
+                },
+                {
+                  value: 'sh',
+                  label: '上海',
+                  children: [
+                    { value: 'ja', label: '静安区' },
+                    { value: 'xh', label: '徐汇区' },
+                    { value: 'pd', label: '浦东新区' },
+                  ],
+                },
+                {
+                  value: 'zj',
+                  label: '浙江',
+                  children: [
+                    { value: 'hz', label: '杭州市' },
+                    { value: 'nb', label: '宁波市' },
+                  ],
+                },
+              ]}
+              onChange={(path, labels) => {
+                setCascaderVal(path);
+                setCascaderLabel(labels.join(' / '));
+              }}
+              onClose={() => setCascaderOpen(false)}
+            />
+            <Picker
+              open={pickerOpen}
+              contained
+              title="选择城市"
+              value={pickerVal}
+              options={[
+                { value: 'beijing', label: '北京' },
+                { value: 'shanghai', label: '上海' },
+                { value: 'hangzhou', label: '杭州' },
+                { value: 'shenzhen', label: '深圳' },
+              ]}
+              onConfirm={setPickerVal}
+              onClose={() => setPickerOpen(false)}
+            />
+            <DatePicker
+              open={dateOpen}
+              contained
+              value={dateVal}
+              onConfirm={setDateVal}
+              onClose={() => setDateOpen(false)}
+            />
           </div>
-        )}
+        </aside>
 
-        {active === 'empty' && (
-          <div style={{ marginTop: 28 }}>
-            <div className="comp-block-head">
-              <span>内置 20 套通用缺省插画（点击在右侧预览）</span>
+        <div className="comp-content">
+          <p className="comp-desc">{doc.desc}</p>
+          {active === 'result' && (
+            <div className="comp-illustrations">
+              <div className="comp-block-head">
+                <span>内置 11 套状态与结果插画</span>
+              </div>
+              <div className="empty-gallery">
+                {(Object.keys(RESULT_DEFAULTS) as ResultIllustration[]).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`empty-gallery__tile ${resultIllus === key ? 'is-active' : ''}`}
+                    aria-pressed={resultIllus === key}
+                    onClick={() => setResultIllus(key)}
+                  >
+                    <img src={`illustrations/${key}.svg`} alt={RESULT_DEFAULTS[key].title} width={68} height={68} />
+                    <span className="empty-gallery__title">{RESULT_DEFAULTS[key].title}</span>
+                    <span className="typo-mono">{key.replace(/^(result|dialog)-/, '')}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="empty-gallery">
-              {(Object.keys(EMPTY_DEFAULTS) as EmptyVariant[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`empty-gallery__tile ${emptyVariant === key ? 'is-active' : ''}`}
-                  onClick={() => setEmptyVariant(key)}
-                >
-                  <img src={`empty-states/${key}.svg`} alt={EMPTY_DEFAULTS[key].title} width={72} height={72} />
-                  <span className="empty-gallery__title">{EMPTY_DEFAULTS[key].title}</span>
-                  <span className="typo-mono">{key}</span>
-                </button>
-              ))}
+          )}
+
+          {active === 'empty' && (
+            <div className="comp-illustrations">
+              <div className="comp-block-head">
+                <span>内置 20 套通用缺省插画</span>
+              </div>
+              <div className="empty-gallery">
+                {(Object.keys(EMPTY_DEFAULTS) as EmptyVariant[]).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`empty-gallery__tile ${emptyVariant === key ? 'is-active' : ''}`}
+                    aria-pressed={emptyVariant === key}
+                    onClick={() => setEmptyVariant(key)}
+                  >
+                    <img src={`empty-states/${key}.svg`} alt={EMPTY_DEFAULTS[key].title} width={72} height={72} />
+                    <span className="empty-gallery__title">{EMPTY_DEFAULTS[key].title}</span>
+                    <span className="typo-mono">{key}</span>
+                  </button>
+                ))}
+              </div>
             </div>
+          )}
+
+          <div className="comp-block-head">
+            <span>示例代码</span>
+            <button
+              type="button"
+              className="comp-copy-btn"
+              onClick={() => onCopy(doc.code, `${doc.title} 代码`)}
+            >
+              复制代码
+            </button>
           </div>
-        )}
-      </div>
+          <pre className="code-block">{doc.code}</pre>
 
-      {/* Right sticky interactive mobile simulator */}
-      <div className="phone-frame" style={{ position: 'sticky' }}>
-        <div className="phone-status">
-          <span>9:41</span>
-          <span className="phone-status__icons" aria-hidden="true">
-            <svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor">
-              <rect x="0" y="6" width="2.2" height="4" rx="0.6" />
-              <rect x="3.5" y="4" width="2.2" height="6" rx="0.6" />
-              <rect x="7" y="2" width="2.2" height="8" rx="0.6" />
-              <rect x="10.5" y="0" width="2.2" height="10" rx="0.6" />
-            </svg>
-            <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
-              <rect x="0.6" y="0.6" width="16.8" height="8.8" rx="2.2" stroke="currentColor" strokeWidth="1.2" />
-              <rect x="2.2" y="2.2" width="12.6" height="5.6" rx="1" fill="currentColor" />
-              <rect x="18.2" y="3.2" width="1.6" height="3.6" rx="0.6" fill="currentColor" />
-            </svg>
-          </span>
-        </div>
-        {active !== 'navbar' && (
-          <div className="exo-navbar">
-            <ChevronLeftIcon size={20} />
-            <span className="exo-navbar__title">{doc.title.split(' ')[0]}</span>
-            <MoreIcon size={20} />
+          <div className="comp-block-head comp-block-head--spaced">
+            <span>API / Props</span>
           </div>
-        )}
-
-        <div className="phone-body">{renderSimulatorBody()}</div>
-
-        {active !== 'tabbar' && (
-          <div className="exo-tabbar">
-            {[
-              { id: 'home', label: '首页', Icon: Home2Icon },
-              { id: 'notify', label: '动态', Icon: AlertIcon },
-              { id: 'settings', label: '设置', Icon: SettingsIcon },
-            ].map(({ id, label, Icon }) => (
-              <button
-                key={id}
-                type="button"
-                className={`exo-tabbar__item ${tabBar === id ? 'exo-tabbar__item--active' : ''}`}
-                onClick={() => setTabBar(id)}
-              >
-                <Icon size={20} />
-                <span>{label}</span>
-              </button>
+          <div className="comp-props-table">
+            <div className="comp-props-row is-head">
+              <span>属性</span>
+              <span>说明</span>
+              <span>类型</span>
+              <span>默认</span>
+            </div>
+            {doc.props.map((p) => (
+              <div key={p.name} className="comp-props-row">
+                <span className="typo-mono" style={{ color: 'var(--exo-color-primary)', fontWeight: 500 }}>{p.name}</span>
+                <span>{p.desc}</span>
+                <span className="typo-mono" data-label="类型">{p.type}</span>
+                <span className="typo-mono" data-label="默认">{p.def ?? '-'}</span>
+              </div>
             ))}
           </div>
-        )}
-
-        {/* Contained overlays inside phone viewport */}
-        <Dialog
-          open={dialogOpen}
-          contained
-          illustrationSrc={dialogMode === 'illus' ? 'illustrations/dialog-success.svg' : undefined}
-          title={
-            dialogMode === 'danger'
-              ? '确认删除？'
-              : dialogMode === 'input'
-                ? '重命名组件'
-                : dialogMode === 'illus'
-                  ? '提交成功'
-                  : '对话框标题'
-          }
-          content={
-            dialogMode === 'danger'
-              ? '删除后数据将无法恢复，是否继续？'
-              : dialogMode === 'input'
-                ? undefined
-                : '于是大地超越自身，继续生长，仿佛将包容整个天空。'
-          }
-          inputPlaceholder={dialogMode === 'input' ? '请输入新名称' : undefined}
-          inputValue={dialogInput}
-          onInputChange={setDialogInput}
-          buttonLayout={dialogMode === 'illus' ? 'cta' : dialogMode === 'vertical' ? 'vertical' : 'horizontal'}
-          extraActionText={dialogMode === 'vertical' ? '查看更多操作' : undefined}
-          cancelText={dialogMode === 'illus' ? '暂不查看' : '取消'}
-          confirmText={dialogMode === 'danger' ? '删除' : '确定'}
-          danger={dialogMode === 'danger'}
-          onCancel={() => setDialogOpen(false)}
-          onExtraAction={() => {
-            setDialogOpen(false);
-            triggerToast('info', '已进入更多操作');
-          }}
-          onConfirm={() => {
-            setDialogOpen(false);
-            triggerToast('success', dialogMode === 'danger' ? '已删除' : '已确认');
-          }}
-        />
-        <ActionSheet
-          open={sheetOpen}
-          contained
-          title={sheetIconMode ? '快捷入口' : '选择操作'}
-          actions={
-            sheetIconMode
-              ? [
-                  { key: 'like', label: '喜欢', icon: <HeartIcon size={18} /> },
-                  { key: 'fav', label: '收藏', icon: <Star2Icon size={18} /> },
-                  { key: 'search', label: '搜索内容', icon: <SearchIcon size={18} /> },
-                  { key: 'settings', label: '偏好设置', icon: <SettingsIcon size={18} /> },
-                ]
-              : [
-                  { key: 'copy', label: '正常选项', description: '写入剪贴板' },
-                  { key: 'disabled', label: '禁用选项', disabled: true },
-                  { key: 'delete', label: '危险删除', danger: true },
-                ]
-          }
-          onSelect={(k) => triggerToast('info', `已选择：${k}`)}
-          onClose={() => setSheetOpen(false)}
-        />
-        <ShareSheet
-          open={shareOpen}
-          contained
-          title="分享到"
-          options={[
-            { key: 'home', label: '微信好友', icon: <Home2Icon size={20} color="#14A387" />, bg: '#EBFFFB' },
-            { key: 'star', label: '朋友圈', icon: <Star2Icon size={20} color="#3072F6" />, bg: '#EAF0FE' },
-            { key: 'heart', label: '收藏夹', icon: <HeartIcon size={20} color="#FF4E3A" />, bg: '#FFF1F0' },
-            { key: 'add', label: '复制链接', icon: <AddIcon size={20} color="#FF8201" />, bg: '#FFF2E6' },
-            { key: 'search', label: '生成海报', icon: <SearchIcon size={20} /> },
-            { key: 'settings', label: '更多设置', icon: <SettingsIcon size={20} /> },
-          ]}
-          onSelect={(k) => triggerToast('success', `已分享：${k}`)}
-          onClose={() => setShareOpen(false)}
-        />
-        <Toast open={toastState.open} contained type={toastState.type} layout={toastState.layout} message={toastState.msg} />
-        <Overlay open={overlayOpen} contained opacity={overlayOpacity} onClick={() => setOverlayOpen(false)}>
-          <Card style={{ width: 220, textAlign: 'center' }}>
-            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 6 }}>Overlay · {overlayOpacity}</div>
-            <div style={{ fontSize: 12, color: 'var(--exo-text-secondary)', marginBottom: 12 }}>点击任意遮罩区域关闭</div>
-            <Button size="sm" onClick={() => setOverlayOpen(false)}>关闭</Button>
-          </Card>
-        </Overlay>
-        <Cascader
-          open={cascaderOpen}
-          contained
-          value={cascaderVal}
-          options={[
-            {
-              value: 'bj',
-              label: '北京',
-              children: [
-                { value: 'hd', label: '海淀区' },
-                { value: 'cy', label: '朝阳区' },
-                { value: 'xc', label: '西城区' },
-              ],
-            },
-            {
-              value: 'sh',
-              label: '上海',
-              children: [
-                { value: 'ja', label: '静安区' },
-                { value: 'xh', label: '徐汇区' },
-                { value: 'pd', label: '浦东新区' },
-              ],
-            },
-            {
-              value: 'zj',
-              label: '浙江',
-              children: [
-                { value: 'hz', label: '杭州市' },
-                { value: 'nb', label: '宁波市' },
-              ],
-            },
-          ]}
-          onChange={(path, labels) => {
-            setCascaderVal(path);
-            setCascaderLabel(labels.join(' / '));
-          }}
-          onClose={() => setCascaderOpen(false)}
-        />
-        <Picker
-          open={pickerOpen}
-          contained
-          title="选择城市"
-          value={pickerVal}
-          options={[
-            { value: 'beijing', label: '北京' },
-            { value: 'shanghai', label: '上海' },
-            { value: 'hangzhou', label: '杭州' },
-            { value: 'shenzhen', label: '深圳' },
-          ]}
-          onConfirm={setPickerVal}
-          onClose={() => setPickerOpen(false)}
-        />
-        <DatePicker
-          open={dateOpen}
-          contained
-          value={dateVal}
-          onConfirm={setDateVal}
-          onClose={() => setDateOpen(false)}
-        />
+        </div>
       </div>
-    </div>
+    </>
   );
 };

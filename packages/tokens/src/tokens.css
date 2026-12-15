@@ -206,3 +206,56 @@
   --exo-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.36);
   --exo-shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.48);
 }
+
+/* Calibrated 5-Accent Live Theme Overrides */
+[data-accent="green"] {
+  --exo-color-primary: var(--exo-green-6);
+  --exo-color-primary-hover: var(--exo-green-5);
+  --exo-color-primary-active: var(--exo-green-7);
+  --exo-color-primary-soft: var(--exo-green-1);
+}
+[data-theme="dark"][data-accent="green"] {
+  --exo-color-primary: var(--exo-green-5);
+  --exo-color-primary-hover: var(--exo-green-4);
+  --exo-color-primary-active: var(--exo-green-6);
+  --exo-color-primary-soft: rgba(31, 204, 170, 0.16);
+}
+
+[data-accent="red"] {
+  --exo-color-primary: var(--exo-red-6);
+  --exo-color-primary-hover: var(--exo-red-5);
+  --exo-color-primary-active: var(--exo-red-7);
+  --exo-color-primary-soft: var(--exo-red-1);
+}
+[data-theme="dark"][data-accent="red"] {
+  --exo-color-primary: var(--exo-red-5);
+  --exo-color-primary-hover: var(--exo-red-4);
+  --exo-color-primary-active: var(--exo-red-6);
+  --exo-color-primary-soft: rgba(255, 78, 58, 0.16);
+}
+
+[data-accent="orange"] {
+  --exo-color-primary: var(--exo-orange-6);
+  --exo-color-primary-hover: var(--exo-orange-5);
+  --exo-color-primary-active: var(--exo-orange-7);
+  --exo-color-primary-soft: var(--exo-orange-1);
+}
+[data-theme="dark"][data-accent="orange"] {
+  --exo-color-primary: var(--exo-orange-5);
+  --exo-color-primary-hover: var(--exo-orange-4);
+  --exo-color-primary-active: var(--exo-orange-6);
+  --exo-color-primary-soft: rgba(255, 130, 1, 0.16);
+}
+
+[data-accent="yellow"] {
+  --exo-color-primary: var(--exo-yellow-6);
+  --exo-color-primary-hover: var(--exo-yellow-5);
+  --exo-color-primary-active: var(--exo-yellow-7);
+  --exo-color-primary-soft: var(--exo-yellow-1);
+}
+[data-theme="dark"][data-accent="yellow"] {
+  --exo-color-primary: var(--exo-yellow-5);
+  --exo-color-primary-hover: var(--exo-yellow-4);
+  --exo-color-primary-active: var(--exo-yellow-6);
+  --exo-color-primary-soft: rgba(246, 180, 48, 0.16);
+}

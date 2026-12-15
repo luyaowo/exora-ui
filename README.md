@@ -1,57 +1,81 @@
 <div align="center">
-  <img src="./public/logo.svg" width="72" height="72" alt="Exora UI Logo" />
-  <h1>Exora UI</h1>
-  <p><strong>轻盈清透的 React 移动端组件库，开箱内置 20 套星际风缺省页插画</strong></p>
-  <p>A lightweight React mobile UI library with built-in cosmic empty states.</p>
+
+<a href="https://luyaowo.github.io/exora-ui/">
+  <img src="./apps/docs/public/logo.svg" width="64" height="64" alt="Exora UI Logo" />
+</a>
+
+# Exora UI
+
+**A light, airy, mobile-first React 19 design system with calibrated tokens, 200 optical-grid icons, cosmic empty states, and AI-Native static endpoints.**
+
+<p>
+  <strong>English</strong> ·
+  <a href="./README.zh-CN.md">简体中文</a> ·
+  <a href="https://luyaowo.github.io/exora-ui/">Live Docs</a> ·
+  <a href="https://luyaowo.github.io/exora-ui/#components">Components (35)</a> ·
+  <a href="https://luyaowo.github.io/exora-ui/#icons/explorer">Icons (200)</a> ·
+  <a href="https://luyaowo.github.io/exora-ui/#ai">For AI</a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Version-v0.2-3072F6?style=flat-square" alt="Version v0.2" />
+  <img src="https://img.shields.io/badge/React%2019-TypeScript%20%C2%B7%20CSS%20Variables-18191A?style=flat-square" alt="React 19 TypeScript CSS Variables" />
+  <img src="https://img.shields.io/badge/Icons-200%20SVGs-1FCCAA?style=flat-square" alt="200 SVG Icons" />
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-626366?style=flat-square" alt="MIT License" />
+  </a>
+</p>
+
 </div>
 
-[项目仓库与文档](https://github.com/luyaowo/exora-ui)
+---
 
-## 核心特性
+## Visual Preview
 
-- **轻盈清透视觉**。为移动端打磨的柔和圆角、冰蓝渐变与克制微交互。
-- **开箱即用插画**。内置 20 套缺省页插画，覆盖数据、搜索、网络、物流、优惠券和 AI 对话等场景。
-- **TypeScript 友好**。组件提供类型定义和清晰的 Props。
-- **按需引入**。按需导入组件和图标，组件样式使用 `exo-` 类名前缀，主题变量使用 `--exo-` 前缀。
+| Light Mode (`#FFFFFF` Paper + `#3072F6`) | Dark Mode (`#111214` Ground) |
+| :--: | :--: |
+| ![Overview Light](./docs/assets/preview-overview-light.png) | ![Overview Dark](./docs/assets/preview-overview-dark.png) |
+| _Interactive Bento Overview & Live 5-Accent Switcher_ | _Cohesive Dark Theme & Calibrated Accents_ |
+| ![Components Light](./docs/assets/preview-components-light.png) | ![Components Dark](./docs/assets/preview-components-dark.png) |
+| _35 Mobile Components + 375px Live Device Simulator_ | _Full Dark Mode Parity Inside Simulator_ |
+| ![Color System](./docs/assets/preview-color-light.png) | ![Icon Explorer](./docs/assets/preview-icons-light.png) |
+| _Token Chain (`Raw -> Semantic -> Component`) & WCAG Contrast_ | _200 Optical-Grid `currentColor` Icons_ |
 
-## Architecture
+---
 
-The Exora UI monorepo uses npm workspaces.
+## Highlights
 
-- **`@exora-ui/tokens`** provides 60 calibrated color swatches, including five 9-step palettes derived from Brand Blue `#3072F6` and a neutral palette. It also provides light and dark semantic CSS variables, a seven-level mobile typography scale, 4px and 8px spacing, and seven container radii.
-- **`@exora-ui/icons`** provides 200 SVG and React icons built on a `48×48` optical grid and normalized to `currentColor` for light and dark themes.
-- **`@exora-ui/react`** provides mobile-first React 19 and TypeScript components across six categories, including 20 vector empty-state illustrations and 11 status illustrations.
-- **`@exora-ui/docs`** provides 35 component demos, a 375px live mobile simulator, an icon explorer, a color derivation lab, and foundation guidelines.
+- **Zero Heavy Runtime Dependencies**: Built with React 19, TypeScript, and pure CSS Variables (`--exo-*`). Switch Light/Dark via `data-theme="dark"` and 5 calibrated accents via `data-accent="brand | green | red | orange | yellow"`.
+- **Calibrated Color System (`@exora-ui/tokens`)**: 60 color swatches (5 perceptual-lightness-calibrated 9-step ramps derived from Brand Blue `#3072F6` + Neutrals), 7 mobile typography levels (`24/32` to `12/16`), `4px/8px` spacing, and 7-level container radius.
+- **200 Clean Vector Icons (`@exora-ui/icons`)**: Authored on a `48×48` optical grid and normalized to `currentColor` for seamless theming.
+- **35 Mobile Components + 31 Illustrations (`@exora-ui/react`)**: Foundation, Navigation (`NavBar`, `TabBar`, `Tabs`, `DropdownMenu`, `CascaderMenu`), Data Entry (12 inputs & pickers), Data Display (7 components), Feedback (`Dialog`, `ActionSheet`, `ShareSheet`, `Toast`, `Popover`, `Result` with 11 status SVGs), and `Empty` with 20 cosmic ice-blue illustrations.
+- **AI-Native Static Endpoints**: Auto-generated zero-drift specs published directly on GitHub Pages:
+  - [`/llms.txt`](https://luyaowo.github.io/exora-ui/llms.txt)
+  - [`/DESIGN.md`](https://luyaowo.github.io/exora-ui/DESIGN.md)
+  - [`/tokens.json`](https://luyaowo.github.io/exora-ui/tokens.json) (W3C DTCG 2025.10)
 
-## 组件列表
+## Monorepo Architecture
 
-| 分类 | 组件 |
-| --- | --- |
-| 基础组件 | Button、Chip、Divider、Overlay |
-| 导航组件 | NavBar、TabBar、Tabs、DropdownMenu、CascaderMenu、Cascader |
-| 数据输入 | SearchBar、Picker、DatePicker、RadioGroup、Checkbox、Switch、Input、Textarea、Slider、Stepper、Rate、Upload |
-| 信息展示 | List、ListItem、Avatar、Badge、Card、NoticeBar、Tag、Steps |
-| 信息反馈 | Dialog、ActionSheet、ShareSheet、Toast、Popover、Result |
-| 空状态 | Empty |
+```text
+exora-ui/
+├── packages/
+│   ├── tokens/   # 60 swatches, Light/Dark & 5-accent CSS Variables (--exo-*)
+│   ├── icons/    # 200 cleaned 48×48 SVGs + React icon components
+│   └── react/    # 35 mobile-first React components + exora.css
+├── apps/
+│   └── docs/     # Interactive docs site, 375px mobile simulator & public endpoints
+└── scripts/      # Deterministic AI artifact generator (llms.txt, tokens.json, DESIGN.md)
+```
 
-## Local Development
+## Quick Start
 
 ```bash
 npm install
-npm run dev      # Start interactive docs at http://localhost:4322
-npm run build    # Production build -> apps/docs/dist
+npm run dev       # Start interactive docs at http://localhost:4322
+npm run ai:build  # Regenerate llms.txt, tokens.json & DESIGN.md
+npm run build     # Build AI endpoints + production docs bundle
 ```
-
-## 迁移到 Exora UI
-
-将包导入路径切换到 `@exora-ui/*`。组件样式和主题样式分别通过 `@exora-ui/react/css` 与 `@exora-ui/tokens/css` 引入。项目中自定义的组件样式覆盖也需要切换到 `exo-` 类名和 `--exo-` CSS 变量。
-
-图标类型请使用 `ExoraIconProps`、`ExoraIconComponent` 和 `ExoraIconMeta`。图标提取脚本的环境变量为 `EXORA_ICON_SKETCH`，也可继续通过第一个命令行参数传入 Sketch 文件路径。
-
-## 贡献
-
-修改组件、图标或设计令牌后，用 `npm run dev` 在文档站查看示例，并在提交前运行 `npm run build`。提交 PR 时说明影响的包和验证方式。
 
 ## License
 
-[MIT](./LICENSE) © 2026 Luyao Fan
+[MIT](./LICENSE) © 2026 Luyao Fan ([luyao.studio](https://luyao.studio))

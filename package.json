@@ -21,7 +21,8 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=@exora-ui/docs",
-    "build": "npm run build --workspace=@exora-ui/docs",
+    "ai:build": "node scripts/generate-ai-artifacts.mjs",
+    "build": "npm run ai:build && npm run build --workspace=@exora-ui/docs",
     "icons:build": "node packages/icons/scripts/build-icons.mjs"
   },
   "engines": {
