@@ -15,7 +15,7 @@
 - **Typography Scale**: 7 mobile levels from `Display 24/32` down to `Label 12/16`. Keep body text at `14px–15px` (`--exo-text-body2-size` / `--exo-text-body-size`), never below `12px`.
 
 ## 3. Iconography & Vector Assets
-- **@exora-ui/icons**: 200 monochrome icons authored on a `48×48` optical grid and normalized to `currentColor`. Always import named React components (e.g. `<Home2Icon size={20} />`).
+- **@exora-ui/icons**: 195 monochrome icons authored on a `48×48` optical grid and normalized to `currentColor`. Always import named React components (e.g. `<Home2Icon size={20} />`).
 - **Empty States**: 20 celestial ice-blue vector illustrations built into `<Empty variant="..." />`.
 - **Status Illustrations**: 11 result/dialog feedback SVGs built into `<Result illustration="..." />`.
 
