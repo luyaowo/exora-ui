@@ -35,7 +35,7 @@
 | Light Mode (`#FFFFFF` Paper + `#3072F6`) | Dark Mode (`#111214` Ground) |
 | :--: | :--: |
 | ![Overview Light](./docs/assets/preview-overview-light.png) | ![Overview Dark](./docs/assets/preview-overview-dark.png) |
-| _Interactive Bento Overview & Live 5-Accent Switcher_ | _Cohesive Dark Theme & Calibrated Accents_ |
+| _5-Act Interactive Exhibition: 48×48 Optical Icon Grid_ | _Act 05: Cosmic Calm Orbital Exhibit in Dark Mode_ |
 | ![Components Light](./docs/assets/preview-components-light.png) | ![Components Dark](./docs/assets/preview-components-dark.png) |
 | _35 Mobile Components + 375px Live Device Simulator_ | _Full Dark Mode Parity Inside Simulator_ |
 | ![Color System](./docs/assets/preview-color-light.png) | ![Icon Explorer](./docs/assets/preview-icons-light.png) |
