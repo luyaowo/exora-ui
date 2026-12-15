@@ -1,6 +1,6 @@
 # Exora UI Design Constitution (DESIGN.md)
 
-> Version: v0.2 | Target: Mobile-First React 19 + CSS Variables | License: MIT
+> Target: Mobile-First React 19 + CSS Variables | License: MIT
 > Docs: https://luyaowo.github.io/exora-ui/
 
 ## 1. Visual Identity & Surface Philosophy
