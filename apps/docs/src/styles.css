@@ -2622,17 +2622,21 @@ body {
 
 /* Act 05: Cosmic Calm */
 .exhibit-cosmic-art {
-  background: radial-gradient(circle at 50% 45%, rgba(48, 114, 246, 0.06) 0%, transparent 64%);
+  background: radial-gradient(circle at 50% 42%, rgba(48, 114, 246, 0.06) 0%, transparent 64%);
+  padding-bottom: 68px;
 }
 
 [data-theme='dark'] .exhibit-cosmic-art {
-  background: radial-gradient(circle at 50% 45%, rgba(88, 140, 245, 0.14) 0%, transparent 64%);
+  background: radial-gradient(circle at 50% 42%, rgba(88, 140, 245, 0.14) 0%, transparent 64%);
 }
 
 .exhibit-orbits {
   position: absolute;
-  width: 860px;
-  max-width: 94%;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 820px;
+  max-width: 92%;
   height: auto;
   pointer-events: none;
 }
@@ -2644,10 +2648,13 @@ body {
 }
 
 .exhibit-cosmic-quote {
-  position: relative;
-  z-index: 1;
-  margin-top: 26px;
-  font-size: 15px;
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2;
+  white-space: nowrap;
+  font-size: 14px;
   color: var(--exo-text-secondary);
   letter-spacing: 0.01em;
 }
