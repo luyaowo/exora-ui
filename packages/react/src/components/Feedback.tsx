@@ -268,7 +268,7 @@ export const Toast: React.FC<ToastProps> = ({
   return (
     <div className={`exo-toast-wrap ${contained ? 'exo-toast-wrap--contained' : ''}`} role="status">
       <div className={`exo-toast ${layout === 'vertical' ? 'exo-toast--vertical' : ''}`}>
-        {type === 'success' && <SuccessCircleIcon size={iconSize} color="#45D6BA" />}
+        {type === 'success' && <SuccessCircleIcon size={iconSize} color="#34A690" />}
         {type === 'warning' && <AttentionCircleIcon size={iconSize} color="#F7C359" />}
         {type === 'danger' && <AlertCircleIcon size={iconSize} color="#FF7363" />}
         {type === 'loading' && <LoadingIcon size={iconSize} color="#FFFFFF" className="exo-spin" />}

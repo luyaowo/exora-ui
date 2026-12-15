@@ -23,7 +23,7 @@ import { Home2Icon, SearchIcon } from '@exora-ui/icons';
 
 ## Theme Switching Attributes
 - Dark mode: `<html data-theme="dark">`
-- Accent theme: `<html data-accent="brand | green | red | orange | yellow">`
+- Accent theme: `<html data-accent="brand | green | red | orange | ink">`
 
 ## Sample Icon Exports (200 total)
 AddIcon, MinusIcon, ChevronRightIcon, ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, BackIcon, CheckIcon, LoadingIcon, Loading2Icon, CloseIcon, AddCircleIcon, CircleIcon, AddCircle2Icon, MinusCircle2Icon, MinusCircleIcon, MoreIcon, More2Icon, ChevronBackIcon, NavigationCloseIcon, MenuIcon, MenuCloseIcon, MenuOpenIcon, WifiIcon, BluetoothIcon, BluetoothConnectIcon, QrCodeIcon, ChevronTriangleDown2Icon, ChevronTriangleDownIcon, CloseCircleIcon, CloseCircle2Icon, CheckCircle2Icon, CheckCircleIcon, TimeIcon, Time2Icon, AlertIcon, SettingsIcon, DeleteIcon, Home2Icon, OthersIcon ...

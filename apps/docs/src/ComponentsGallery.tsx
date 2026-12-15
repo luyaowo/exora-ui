@@ -405,7 +405,7 @@ import { AddIcon } from '@exora-ui/icons';
     title: 'Switch 开关',
     subtitle: 'Base / Color / Loading',
     desc: '覆盖 Sketch 开关全部状态：关/开、关闭禁用/开启禁用、自定义颜色（品牌绿）与加载旋转态。',
-    code: `<Switch checked={on} onChange={setOn} color="#1FCCAA" />
+    code: `<Switch checked={on} onChange={setOn} color="#0F856D" />
 <Switch checked loading onChange={() => {}} />`,
     props: [
       { name: 'checked / onChange', desc: '开关受控状态', type: 'boolean / (v: boolean) => void' },
@@ -520,7 +520,7 @@ import { AddIcon } from '@exora-ui/icons';
     subtitle: 'Square & Circle / Card Usage',
     desc: '提供圆角方形与圆形两套轮廓、5 档尺寸（XS 24 ~ XL 56px）及默认占位态，并展示在列表行与人物信息卡片中的典型组合。',
     code: `<Avatar name="林清禾" size="lg" shape="rounded" color="#3072F6" />
-<Avatar name="陈屿" size="md" shape="circle" color="#1FCCAA" />`,
+<Avatar name="陈屿" size="md" shape="circle" color="#0F856D" />`,
     props: [
       { name: 'size', desc: '5 档头像尺寸', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", def: "'md'" },
       { name: 'shape', desc: '圆角方形或圆形', type: "'rounded' | 'circle'", def: "'circle'" },
@@ -820,7 +820,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
   const [dateVal, setDateVal] = useState<[number, number, number]>([2026, 12, 9]);
   const [files, setFiles] = useState([
     { id: '1', label: 'IMG_01', color: '#3072F6' },
-    { id: '2', label: 'IMG_02', color: '#1FCCAA' },
+    { id: '2', label: 'IMG_02', color: '#0F856D' },
   ]);
   const [popDark, setPopDark] = useState(false);
   const [popLight, setPopLight] = useState(false);
@@ -1278,7 +1278,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
                 files={files}
                 maxCount={4}
                 onAdd={() => {
-                  const palette = ['#3072F6', '#1FCCAA', '#FF8201', '#F6B430'];
+                  const palette = ['#3072F6', '#0F856D', '#C85D00', '#F6B430'];
                   const nextId = String(Date.now());
                   setFiles((prev) => [
                     ...prev,
@@ -1455,7 +1455,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
               }
             />
             <NavBar
-              user={{ name: 'Exora 设计师', badge: 'Pro', avatarText: 'E', avatarColor: '#1FCCAA' }}
+              user={{ name: 'Exora 设计师', badge: 'Pro', avatarText: 'E', avatarColor: '#0F856D' }}
               right={
                 <>
                   <Button
@@ -1713,7 +1713,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
               <ListItem
                 title="自定义颜色（品牌绿）"
                 arrow={false}
-                extra={<Switch checked={swGreen} onChange={setSwGreen} color="#1FCCAA" aria-label="自定义颜色" />}
+                extra={<Switch checked={swGreen} onChange={setSwGreen} color="#0F856D" aria-label="自定义颜色" />}
               />
               <ListItem
                 title="加载状态"
@@ -1868,7 +1868,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
               <ListItem title="图标列表项" icon={<Star2Icon size={18} color="var(--exo-color-primary)" />} />
               <ListItem title="系统设置" icon={<SettingsIcon size={18} color="var(--exo-text-secondary)" />} arrow={false} />
               <ListItem title="林清禾" icon={<Avatar name="林" size="sm" shape="circle" color="#3072F6" />} extra="在线" />
-              <ListItem title="设计系统小组" icon={<Avatar name="S" size="sm" shape="rounded" color="#1FCCAA" />} />
+              <ListItem title="设计系统小组" icon={<Avatar name="S" size="sm" shape="rounded" color="#0F856D" />} />
             </List>
 
             <div className="sim-label" style={{ padding: '4px 4px 0' }}>多行列表</div>
@@ -1885,7 +1885,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
               <ListItem
                 title="带头像多行"
                 description="昨天 18:20 · 更新了组件库规范文档"
-                icon={<Avatar name="陈" size="md" shape="rounded" color="#FF8201" />}
+                icon={<Avatar name="陈" size="md" shape="rounded" color="#C85D00" />}
               />
             </List>
           </div>
@@ -1898,7 +1898,7 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
               <div className="sim-label">方形圆角 & 圆形 & 默认占位</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
                 <Avatar name="林" size="lg" shape="rounded" color="#3072F6" />
-                <Avatar name="陈" size="lg" shape="circle" color="#1FCCAA" />
+                <Avatar name="陈" size="lg" shape="circle" color="#0F856D" />
                 <Avatar size="lg" shape="rounded" />
               </div>
               <div className="sim-label">5 档尺寸（XS / SM / MD / LG / XL）</div>
@@ -2461,10 +2461,10 @@ export const ComponentsGallery: React.FC<{ onCopy: (text: string, label: string)
               contained
               title="分享到"
               options={[
-                { key: 'home', label: '微信好友', icon: <Home2Icon size={20} color="#14A387" />, bg: '#EBFFFB' },
+                { key: 'home', label: '微信好友', icon: <Home2Icon size={20} color="#0F856D" />, bg: '#E9F7F4' },
                 { key: 'star', label: '朋友圈', icon: <Star2Icon size={20} color="#3072F6" />, bg: '#EAF0FE' },
-                { key: 'heart', label: '收藏夹', icon: <HeartIcon size={20} color="#FF4E3A" />, bg: '#FFF1F0' },
-                { key: 'add', label: '复制链接', icon: <AddIcon size={20} color="#FF8201" />, bg: '#FFF2E6' },
+                { key: 'heart', label: '收藏夹', icon: <HeartIcon size={20} color="#E03E2D" />, bg: '#FFF1F0' },
+                { key: 'add', label: '复制链接', icon: <AddIcon size={20} color="#C85D00" />, bg: '#FFF2E6' },
                 { key: 'search', label: '生成海报', icon: <SearchIcon size={20} /> },
                 { key: 'settings', label: '更多设置', icon: <SettingsIcon size={20} /> },
               ]}

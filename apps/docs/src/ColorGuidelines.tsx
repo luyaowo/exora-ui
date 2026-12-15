@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { colorPalettes, neutralColors } from '@exora-ui/tokens';
+import { accentThemes, colorPalettes, neutralColors } from '@exora-ui/tokens';
 import { Badge, Button, Chip, Switch } from '@exora-ui/react';
 import { CheckIcon } from '@exora-ui/icons';
 import { hexContrastRatio, type AccentId } from './OverviewPage';
@@ -15,16 +15,16 @@ const TOC = [
 const HUE_RELATIONS = [
   { name: '同类色', angle: '±15°', note: '同色相微调，用于品牌渐变与柔和过渡', colors: ['#3072F6', '#3041F6', '#30A3F6'] },
   { name: '类似色', angle: '±30°', note: '柔和延展，用于图表与多维标签辅助', colors: ['#3072F6', '#5830F6', '#30D4F6'] },
-  { name: '邻近色', angle: '±60°', note: '导出成功态 Mint Green (#1FCCAA)', colors: ['#3072F6', '#A030F6', '#1FCCAA'] },
-  { name: '对比色', angle: '±120°', note: '导出危险态 Coral Red (#FF4E3A)', colors: ['#3072F6', '#FF4E3A', '#6AE630'] },
-  { name: '互补色', angle: '±180°', note: '导出提醒态 Orange (#FF8201) 与 Yellow (#F6B430)', colors: ['#3072F6', '#F6B430', '#FF8201'] },
+  { name: '邻近色', angle: '±60°', note: '导出成功态 Jade Green (#0F856D)', colors: ['#3072F6', '#A030F6', '#0F856D'] },
+  { name: '对比色', angle: '±120°', note: '导出危险态 Coral Red (#E03E2D)', colors: ['#3072F6', '#E03E2D', '#6AE630'] },
+  { name: '互补色', angle: '±180°', note: '导出提醒态 Orange (#C85D00) 与 Yellow (#F6B430)', colors: ['#3072F6', '#F6B430', '#C85D00'] },
 ];
 
 const SEMANTIC_PAIRS = [
   { token: '--exo-color-primary', role: '品牌主色 / 激活态', light: '#3072F6', dark: '#588CF5' },
-  { token: '--exo-color-success', role: '成功 / 正向反馈', light: '#1FCCAA', dark: '#45D6BA' },
-  { token: '--exo-color-warning', role: '提醒 / 警示横幅', light: '#FF8201', dark: '#FF9B33' },
-  { token: '--exo-color-danger', role: '危险 / 报错校验', light: '#FF4E3A', dark: '#FF7363' },
+  { token: '--exo-color-success', role: '成功 / 正向反馈', light: '#0F856D', dark: '#34A690' },
+  { token: '--exo-color-warning', role: '提醒 / 警示横幅', light: '#C85D00', dark: '#DB7D1E' },
+  { token: '--exo-color-danger', role: '危险 / 报错校验', light: '#E03E2D', dark: '#E86354' },
   { token: '--exo-surface-page', role: '移动端页面底色', light: '#F5F5F5', dark: '#111214' },
   { token: '--exo-surface-card', role: '卡片与浮层表面', light: '#FFFFFF', dark: '#1B1D21' },
 ];
@@ -63,12 +63,9 @@ export const ColorGuidelines: React.FC<ColorGuidelinesProps> = ({
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const pal = colorPalettes.find((p) => p.id === accent) ?? colorPalettes[0];
-  const step6 = pal.steps.find((s) => s.step === 6)!;
-  const step1 = pal.steps.find((s) => s.step === 1)!;
-  const step7 = pal.steps.find((s) => s.step === 7)!;
-  const wcagWhite = hexContrastRatio(step6.hex, '#FFFFFF');
-  const wcagInk = hexContrastRatio(step6.hex, '#18191A');
+  const activeTheme = accentThemes.find((t) => t.id === accent) ?? accentThemes[0];
+  const wcagWhite = hexContrastRatio(activeTheme.hex, '#FFFFFF');
+  const wcagInk = hexContrastRatio(activeTheme.hex, '#18191A');
 
   return (
     <div className="spec-layout">
@@ -101,26 +98,25 @@ export const ColorGuidelines: React.FC<ColorGuidelinesProps> = ({
           <div className="spec-plate">
             <div className="token-chain-toolbar">
               <div className="bento-accent-bar" role="radiogroup" aria-label="选择主题主色">
-                {colorPalettes.map((p) => {
-                  const hex = p.steps.find((s) => s.isBase)!.hex;
-                  const on = p.id === accent;
+                {accentThemes.map((t) => {
+                  const on = t.id === accent;
                   return (
                     <button
-                      key={p.id}
+                      key={t.id}
                       type="button"
                       role="radio"
                       aria-checked={on}
                       className={`bento-accent-pill ${on ? 'is-active' : ''}`}
-                      onClick={() => onAccentChange(p.id as AccentId)}
+                      onClick={() => onAccentChange(t.id)}
                     >
-                      <span className="bento-accent-dot" style={{ background: hex }} />
-                      <span>{p.label}</span>
+                      <span className="bento-accent-dot" style={{ background: t.hex }} />
+                      <span>{t.label}</span>
                     </button>
                   );
                 })}
               </div>
               <div className="token-chain-wcag">
-                <span className="typo-mono">{step6.hex}</span>
+                <span className="typo-mono">{activeTheme.hex}</span>
                 <span className={`wcag-pill ${wcagWhite >= 4.5 ? 'is-pass' : 'is-warn'}`}>
                   白字 {wcagWhite.toFixed(2)}:1 {wcagWhite >= 7 ? 'AAA' : wcagWhite >= 4.5 ? 'AA' : '大字'}
                 </span>
@@ -137,24 +133,24 @@ export const ColorGuidelines: React.FC<ColorGuidelinesProps> = ({
                   <span className="typo-mono">→</span>
                 </div>
                 <div className="token-chain-item">
-                  <i style={{ background: step6.hex }} />
+                  <i style={{ background: activeTheme.hex }} />
                   <div>
-                    <div className="typo-mono">{step6.token}</div>
-                    <span>{step6.hex}</span>
+                    <div className="typo-mono">{activeTheme.token}</div>
+                    <span>{activeTheme.hex}</span>
                   </div>
                 </div>
                 <div className="token-chain-item">
-                  <i style={{ background: step7.hex }} />
+                  <i style={{ background: activeTheme.activeHex }} />
                   <div>
-                    <div className="typo-mono">{step7.token}</div>
-                    <span>{step7.hex}</span>
+                    <div className="typo-mono">{activeTheme.activeToken}</div>
+                    <span>{activeTheme.activeHex}</span>
                   </div>
                 </div>
                 <div className="token-chain-item">
-                  <i style={{ background: step1.hex }} />
+                  <i style={{ background: activeTheme.softHex }} />
                   <div>
-                    <div className="typo-mono">{step1.token}</div>
-                    <span>{step1.hex}</span>
+                    <div className="typo-mono">{activeTheme.softToken}</div>
+                    <span>{activeTheme.softHex}</span>
                   </div>
                 </div>
               </div>
@@ -165,21 +161,21 @@ export const ColorGuidelines: React.FC<ColorGuidelinesProps> = ({
                   <span className="typo-mono">→</span>
                 </div>
                 <div className="token-chain-item">
-                  <i style={{ background: step6.hex }} />
+                  <i style={{ background: activeTheme.hex }} />
                   <div>
                     <div className="typo-mono">--exo-color-primary</div>
                     <span>主按钮 / 激活图标</span>
                   </div>
                 </div>
                 <div className="token-chain-item">
-                  <i style={{ background: step7.hex }} />
+                  <i style={{ background: activeTheme.activeHex }} />
                   <div>
                     <div className="typo-mono">--exo-color-primary-active</div>
                     <span>按压态 / 深色强调</span>
                   </div>
                 </div>
                 <div className="token-chain-item">
-                  <i style={{ background: step1.hex }} />
+                  <i style={{ background: activeTheme.softHex }} />
                   <div>
                     <div className="typo-mono">--exo-color-primary-soft</div>
                     <span>浅底标签 / 选中背景</span>
@@ -193,21 +189,21 @@ export const ColorGuidelines: React.FC<ColorGuidelinesProps> = ({
                   <span className="typo-mono">35</span>
                 </div>
                 <div className="token-chain-item">
-                  <i style={{ background: step6.hex }} />
+                  <i style={{ background: activeTheme.hex }} />
                   <div>
                     <div className="typo-mono">.exo-btn--primary</div>
                     <span>var(--exo-color-primary)</span>
                   </div>
                 </div>
                 <div className="token-chain-item">
-                  <i style={{ background: step6.hex }} />
+                  <i style={{ background: activeTheme.hex }} />
                   <div>
                     <div className="typo-mono">.exo-switch[checked]</div>
                     <span>var(--exo-color-primary)</span>
                   </div>
                 </div>
                 <div className="token-chain-item">
-                  <i style={{ background: step1.hex }} />
+                  <i style={{ background: activeTheme.softHex }} />
                   <div>
                     <div className="typo-mono">.exo-chip--selected</div>
                     <span>var(--exo-color-primary-soft)</span>
@@ -267,7 +263,7 @@ export const ColorGuidelines: React.FC<ColorGuidelinesProps> = ({
             <span className="spec-chapter__no">03</span>
             <h2>感官明度校准</h2>
             <p>
-              纯数学色相推导出的颜色在人眼亮度上并不均衡。将初选色去饱和度观察灰阶后，修正绿色过亮（71 → 58）与红色偏暗（48 → 51），使 5 组功能色并列时视觉权重一致。
+              纯数学色相推导出的颜色在人眼亮度上并不均衡。将初选色去饱和度观察灰阶后，修正绿色过亮（71 → 49）与红色偏暗（48 → 51），使 5 组功能色并列时视觉权重一致且满足 WCAG AA 对比度。
             </p>
           </header>
 

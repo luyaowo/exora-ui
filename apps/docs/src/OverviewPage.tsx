@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { colorPalettes } from '@exora-ui/tokens';
+import { accentThemes, colorPalettes } from '@exora-ui/tokens';
 import {
   HeartIcon,
   Home2Icon,
@@ -9,7 +9,7 @@ import {
 } from '@exora-ui/icons';
 import { Button, Slider, Switch } from '@exora-ui/react';
 
-export type AccentId = 'brand' | 'green' | 'red' | 'orange' | 'yellow';
+export type AccentId = 'brand' | 'green' | 'red' | 'orange' | 'ink';
 
 export function hexContrastRatio(hexA: string, hexB: string): number {
   const lum = (hex: string) => {
@@ -176,7 +176,9 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       key={pal.id}
                       type="button"
                       className={`exhibit-color-col ${activeAccent ? 'is-selected' : ''}`}
-                      onClick={() => onAccentChange(pal.id as AccentId)}
+                      onClick={() => {
+                        if (pal.id !== 'yellow') onAccentChange(pal.id as AccentId);
+                      }}
                     >
                       <span className="exhibit-color-l typo-mono">L{lVal}</span>
                       <div className="exhibit-color-bar-track">
@@ -299,7 +301,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                   strokeWidth="1"
                 />
                 <circle cx="546" cy="140" r="4" fill="var(--exo-color-primary)" fillOpacity="0.55" />
-                <circle cx="104" cy="222" r="3" fill="#1FCCAA" fillOpacity="0.6" />
+                <circle cx="104" cy="222" r="3" fill="#0F856D" fillOpacity="0.6" />
               </svg>
               <div className="exhibit-cosmic-float" key={cosmicKey}>
                 <img src={`empty-states/${cosmicKey}.svg`} alt={cosmicKey} width={164} height={164} />
@@ -402,20 +404,17 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           {act === 3 && (
             <>
               <div className="exhibit-pills">
-                {colorPalettes.map((pal) => {
-                  const hex = pal.steps.find((s) => s.isBase)!.hex;
-                  return (
-                    <button
-                      key={pal.id}
-                      type="button"
-                      className={`exhibit-pill ${accent === pal.id ? 'is-active' : ''}`}
-                      onClick={() => onAccentChange(pal.id as AccentId)}
-                    >
-                      <i className="bento-accent-dot" style={{ background: hex, display: 'inline-block', marginRight: 6 }} />
-                      {pal.label.split(' ')[1]}
-                    </button>
-                  );
-                })}
+                {accentThemes.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`exhibit-pill ${accent === t.id ? 'is-active' : ''}`}
+                    onClick={() => onAccentChange(t.id)}
+                  >
+                    <i className="bento-accent-dot" style={{ background: t.hex, display: 'inline-block', marginRight: 6 }} />
+                    {t.shortLabel}
+                  </button>
+                ))}
               </div>
               <button type="button" className="exhibit-enter-link" onClick={() => onNavigate('components')}>
                 进入 35 个组件 →

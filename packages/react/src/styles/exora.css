@@ -70,7 +70,7 @@
 /* Variants */
 .exo-btn--primary {
   background: var(--exo-color-primary);
-  color: var(--exo-text-inverse);
+  color: var(--exo-color-on-primary, #ffffff);
 }
 .exo-btn--primary:hover:not(:disabled) {
   background: var(--exo-color-primary-hover);

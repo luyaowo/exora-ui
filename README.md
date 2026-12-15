@@ -20,7 +20,7 @@
 <p>
   <img src="https://img.shields.io/badge/React%2019-TypeScript%20%C2%B7%20CSS%20Variables-18191A?style=flat-square" alt="React 19 TypeScript CSS Variables" />
   <img src="https://img.shields.io/badge/Components-35%20Mobile-3072F6?style=flat-square" alt="35 Mobile Components" />
-  <img src="https://img.shields.io/badge/Icons-200%20SVGs-1FCCAA?style=flat-square" alt="200 SVG Icons" />
+  <img src="https://img.shields.io/badge/Icons-200%20SVGs-0F856D?style=flat-square" alt="200 SVG Icons" />
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-626366?style=flat-square" alt="MIT License" />
   </a>
@@ -45,7 +45,7 @@
 
 ## Highlights
 
-- **Zero Heavy Runtime Dependencies**: Built with React 19, TypeScript, and pure CSS Variables (`--exo-*`). Switch Light/Dark via `data-theme="dark"` and 5 calibrated accents via `data-accent="brand | green | red | orange | yellow"`.
+- **Zero Heavy Runtime Dependencies**: Built with React 19, TypeScript, and pure CSS Variables (`--exo-*`). Switch Light/Dark via `data-theme="dark"` and 5 calibrated accents via `data-accent="brand | green | red | orange | ink"`.
 - **Calibrated Color System (`@exora-ui/tokens`)**: 60 color swatches (5 perceptual-lightness-calibrated 9-step ramps derived from Brand Blue `#3072F6` + Neutrals), 7 mobile typography levels (`24/32` to `12/16`), `4px/8px` spacing, and 7-level container radius.
 - **200 Clean Vector Icons (`@exora-ui/icons`)**: Authored on a `48×48` optical grid and normalized to `currentColor` for seamless theming.
 - **35 Mobile Components + 31 Illustrations (`@exora-ui/react`)**: Foundation, Navigation (`NavBar`, `TabBar`, `Tabs`, `DropdownMenu`, `CascaderMenu`), Data Entry (12 inputs & pickers), Data Display (7 components), Feedback (`Dialog`, `ActionSheet`, `ShareSheet`, `Toast`, `Popover`, `Result` with 11 status SVGs), and `Empty` with 20 cosmic ice-blue illustrations.

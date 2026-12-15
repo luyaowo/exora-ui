@@ -20,7 +20,7 @@
 <p>
   <img src="https://img.shields.io/badge/React%2019-TypeScript%20%C2%B7%20CSS%20Variables-18191A?style=flat-square" alt="React 19 TypeScript CSS Variables" />
   <img src="https://img.shields.io/badge/Components-35%20Mobile-3072F6?style=flat-square" alt="35 个移动端组件" />
-  <img src="https://img.shields.io/badge/Icons-200%20SVGs-1FCCAA?style=flat-square" alt="200 SVG 图标" />
+  <img src="https://img.shields.io/badge/Icons-200%20SVGs-0F856D?style=flat-square" alt="200 SVG 图标" />
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-626366?style=flat-square" alt="MIT License" />
   </a>
@@ -45,7 +45,7 @@
 
 ## 核心特性
 
-- **零重依赖纯 CSS Variables 驱动**：基于 React 19 + TypeScript + `--exo-*` 语义变量构建。通过 `data-theme="dark"` 切换暗黑模式，通过 `data-accent="brand | green | red | orange | yellow"` 实时切换 5 套校准品牌色。
+- **零重依赖纯 CSS Variables 驱动**：基于 React 19 + TypeScript + `--exo-*` 语义变量构建。通过 `data-theme="dark"` 切换暗黑模式，通过 `data-accent="brand | green | red | orange | ink"` 实时切换 5 套校准品牌色。
 - **感官校准色彩体系（`@exora-ui/tokens`）**：以品牌蓝 `#3072F6 (H=220)` 为原点推导 5 组 9 阶功能色板与中性色阶（共 60 个色板令牌），配套 7 级移动端字阶（`24/32` 至 `12/16`）、`4px/8px` 空间系统与 7 级容器圆角。
 - **200 枚纯净矢量图标（`@exora-ui/icons`）**：基于 `48×48` 光学网格绘制，全部归一为 `currentColor`，点击即可复制 React 组件代码。
 - **35 个移动端组件 + 31 套矢量插画（`@exora-ui/react`）**：覆盖基础、导航（`NavBar` / `TabBar` / `Tabs` / `DropdownMenu` / `CascaderMenu`）、数据输入（12 项表单与选择器）、信息展示（7 项）、信息反馈（含 11 套状态插画的 `Result` 与 5 变体 `Dialog`）以及内置 20 套星际风矢量插画的 `Empty`。

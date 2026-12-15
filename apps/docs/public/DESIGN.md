@@ -6,7 +6,7 @@
 ## 1. Visual Identity & Surface Philosophy
 - **Aesthetic**: Crisp, airy, light-first mobile design system centered on cool-neutral white paper (`#FFFFFF`), subtle cool page ground (`#F5F5F5`), and Brand Blue (`#3072F6`, H=220).
 - **Dark Mode**: Toggle via `data-theme="dark"` on `<html>`. Page ground `#111214`, elevated cards `#1B1D21`, crisp hairline borders `#282B31`.
-- **5 Calibrated Accents**: Switch via `data-accent="brand" | "green" | "red" | "orange" | "yellow"` on `<html>`. Never hardcode hex values inside components; always consume `--exo-color-primary`, `--exo-color-primary-soft`, `--exo-text-*`, and `--exo-surface-*`.
+- **5 Calibrated Accents**: Switch via `data-accent="brand" | "green" | "red" | "orange" | "ink"` on `<html>`. Never hardcode hex values inside components; always consume `--exo-color-primary`, `--exo-color-primary-soft`, `--exo-text-*`, and `--exo-surface-*`.
 
 ## 2. Mobile Ergonomics & Guardrails
 - **Touch Targets**: Button heights are locked to Large `48px`, Medium `40px`, Small `32px`; text inputs `44px`; NavBar `48px`; TabBar `56px`.

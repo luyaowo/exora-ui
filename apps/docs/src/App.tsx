@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { colorPalettes } from '@exora-ui/tokens';
+import { accentThemes } from '@exora-ui/tokens';
 import {
   iconMeta,
   iconMap,
@@ -70,7 +70,11 @@ export const App: React.FC = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>(
     initialParams?.get('theme') === 'dark' ? 'dark' : 'light'
   );
-  const [accent, setAccent] = useState<AccentId>('brand');
+  const [accent, setAccent] = useState<AccentId>(
+    (['brand', 'green', 'red', 'orange', 'ink'] as const).includes(initialParams?.get('accent') as AccentId)
+      ? (initialParams?.get('accent') as AccentId)
+      : 'brand'
+  );
   const [accentOpen, setAccentOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -140,7 +144,7 @@ export const App: React.FC = () => {
   }, [iconQuery, iconCat]);
 
   const activeAccentHex =
-    colorPalettes.find((p) => p.id === accent)?.steps.find((s) => s.isBase)?.hex ?? '#3072F6';
+    accentThemes.find((t) => t.id === accent)?.hex ?? '#3072F6';
 
   return (
     <div className={section === 'components' ? 'docs-shell docs-shell--components' : 'docs-shell'}>
@@ -192,21 +196,20 @@ export const App: React.FC = () => {
               </button>
               {accentOpen && (
                 <div className="docs-accent-popover" role="menu">
-                  {colorPalettes.map((pal) => {
-                    const hex = pal.steps.find((s) => s.isBase)!.hex;
-                    const selected = pal.id === accent;
+                  {accentThemes.map((t) => {
+                    const selected = t.id === accent;
                     return (
                       <button
-                        key={pal.id}
+                        key={t.id}
                         type="button"
                         className={`docs-accent-swatch ${selected ? 'is-selected' : ''}`}
-                        style={{ background: hex }}
-                        title={pal.label}
-                        aria-label={pal.label}
+                        style={{ background: t.hex }}
+                        title={t.label}
+                        aria-label={t.label}
                         onClick={() => {
-                          setAccent(pal.id as AccentId);
+                          setAccent(t.id);
                           setAccentOpen(false);
-                          showToast(`已切换主题色：${pal.label}`);
+                          showToast(`已切换主题色：${t.label}`);
                         }}
                       />
                     );
@@ -300,9 +303,9 @@ export const App: React.FC = () => {
                     {[
                       ['currentColor', 'var(--exo-text-primary)'],
                       ['#3072F6', '#3072F6'],
-                      ['#1FCCAA', '#1FCCAA'],
-                      ['#FF4E3A', '#FF4E3A'],
-                      ['#FF8201', '#FF8201'],
+                      ['#0F856D', '#0F856D'],
+                      ['#E03E2D', '#E03E2D'],
+                      ['#C85D00', '#C85D00'],
                     ].map(([val, swatch]) => (
                       <button
                         key={val}

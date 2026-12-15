@@ -695,7 +695,7 @@ body {
 }
 
 .spec-verdict--do {
-  color: #14a387;
+  color: #0f856d;
 }
 
 .spec-verdict--dont {
@@ -1119,7 +1119,7 @@ body {
 }
 
 .typo-dot.is-ok {
-  background: #14a387;
+  background: #0f856d;
 }
 
 .typo-dot.is-no {
@@ -1185,7 +1185,7 @@ body {
 .layout-space-bar {
   display: block;
   border-radius: 3px;
-  background: #45d6ba;
+  background: #34a690;
 }
 
 .layout-col-demo {
@@ -1295,7 +1295,7 @@ body {
 }
 
 .spec-verdict-inline.is-do {
-  color: #14a387;
+  color: #0f856d;
 }
 
 .spec-verdict-inline.is-dont {
@@ -1370,7 +1370,7 @@ body {
   margin-top: 10px;
   font-size: 11px;
   font-family: var(--exo-font-mono);
-  color: #14a387;
+  color: #0f856d;
 }
 
 @media (max-width: 640px) {
@@ -2789,9 +2789,9 @@ body {
 }
 
 .wcag-pill.is-pass {
-  border-color: #9bebdb;
-  background: #ebfffb;
-  color: #0b7a65;
+  border-color: #9ad8cb;
+  background: #e9f7f4;
+  color: #085243;
 }
 
 .wcag-pill.is-warn {
