@@ -186,7 +186,6 @@ export const App: React.FC = () => {
                 onClick={() => setSection(key)}
               >
                 {label}
-                {key === 'icons' && <span className="docs-nav__count"> ({iconMeta.length})</span>}
               </button>
             ))}
           </nav>
